@@ -35,59 +35,57 @@
       }
     ]
   },
-  "contributions": {
-    "implements": [
-      {
-        "id": "search",
-        "contract": "data-source@1",
-        "runtime": "wasm-component",
-        "component": "search",
-        "world": "glixo:contribution/contribution@1.0.0",
-        "fields": {
-          "querySchema": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": ["query"],
-            "properties": {
-              "query": { "type": "string", "minLength": 1, "maxLength": 128 },
-              "limit": { "type": "integer", "minimum": 1, "maximum": 20, "default": 10 },
-              "excerptBytes": { "type": "integer", "minimum": 1, "maximum": 96, "default": 96 }
-            }
-          },
-          "resultSchema": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": ["query", "items", "truncated"],
-            "properties": {
-              "query": { "type": "string" },
-              "truncated": { "type": "boolean" },
-              "items": {
-                "type": "array",
-                "maxItems": 20,
-                "items": {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "required": ["path", "bytes", "excerpt", "excerptTruncated"],
-                  "properties": {
-                    "path": { "type": "string" },
-                    "bytes": { "type": "integer", "minimum": 0 },
-                    "excerpt": { "type": ["string", "null"] },
-                    "excerptTruncated": { "type": "boolean" }
-                  }
-                }
+  "provides": [
+  {
+    "id": "search",
+    "type": "data-source@1",
+    "runtime": "wasm-component",
+    "component": "search",
+    "world": "glixo:contribution/contribution@1.0.0",
+    "fields": {
+      "querySchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["query"],
+        "properties": {
+          "query": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 20, "default": 10 },
+          "excerptBytes": { "type": "integer", "minimum": 1, "maximum": 96, "default": 96 }
+        }
+      },
+      "resultSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["query", "items", "truncated"],
+        "properties": {
+          "query": { "type": "string" },
+          "truncated": { "type": "boolean" },
+          "items": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["path", "bytes", "excerpt", "excerptTruncated"],
+              "properties": {
+                "path": { "type": "string" },
+                "bytes": { "type": "integer", "minimum": 0 },
+                "excerpt": { "type": ["string", "null"] },
+                "excerptTruncated": { "type": "boolean" }
               }
             }
-          },
-          "pagination": "none",
-          "freshnessMs": 30000,
-          "provenance": true,
-          "cache": "none",
-          "cancellable": true,
-          "redaction": "secrets",
-          "maxResults": 20,
-          "timeoutMs": 5000
+          }
         }
-      }
-    ]
+      },
+      "pagination": "none",
+      "freshnessMs": 30000,
+      "provenance": true,
+      "cache": "none",
+      "cancellable": true,
+      "redaction": "secrets",
+      "maxResults": 20,
+      "timeoutMs": 5000
+    }
   }
+]
 }

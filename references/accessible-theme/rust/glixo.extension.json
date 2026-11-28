@@ -48,57 +48,55 @@
       }
     ]
   },
-  "contributions": {
-    "implements": [
-      {
-        "id": "themed-custom-panel",
-        "contract": "sandboxed-web-ui@1",
-        "runtime": "sandboxed-web",
-        "component": "panel-ui",
-        "fields": {
-          "uiTier": "sandboxed-web",
-          "title": "Personal appearance",
-          "placements": ["settings.extensions"],
-          "origin": "opaque-extension",
-          "assets": [
-            {
-              "path": "ui/index.html",
-              "digest": "sha256:8016f7bb1b1a6e72c1da22cc01d3b6534b32a68f308e0135d2219180ef6d529b",
-              "mediaType": "text/html"
-            }
-          ],
-          "actions": [{ "kind": "action", "id": "save-preferences" }],
-          "compatibility": { "schema": 2, "uiBridge": "sandboxed-web.v1", "requiresRuntime": false }
+  "provides": [
+  {
+    "id": "themed-custom-panel",
+    "type": "sandboxed-web-ui@1",
+    "runtime": "sandboxed-web",
+    "component": "panel-ui",
+    "fields": {
+      "uiTier": "sandboxed-web",
+      "title": "Personal appearance",
+      "placements": ["settings.extensions"],
+      "origin": "opaque-extension",
+      "assets": [
+        {
+          "path": "ui/index.html",
+          "digest": "sha256:8016f7bb1b1a6e72c1da22cc01d3b6534b32a68f308e0135d2219180ef6d529b",
+          "mediaType": "text/html"
+        }
+      ],
+      "actions": [{ "kind": "action", "id": "save-preferences" }],
+      "compatibility": { "schema": 2, "uiBridge": "sandboxed-web.v1", "requiresRuntime": false }
+    }
+  },
+  {
+    "id": "save-preferences",
+    "type": "action@1",
+    "runtime": "wasm-component",
+    "component": "panel-actions",
+    "fields": {
+      "title": "Save appearance preference",
+      "placements": ["settings.extensions"],
+      "context": "project",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["accent", "largeControls"],
+        "properties": {
+          "accent": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+          "largeControls": { "type": "boolean" }
         }
       },
-      {
-        "id": "save-preferences",
-        "contract": "action@1",
-        "runtime": "wasm-component",
-        "component": "panel-actions",
-        "fields": {
-          "title": "Save appearance preference",
-          "placements": ["settings.extensions"],
-          "context": "project",
-          "parameters": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": ["accent", "largeControls"],
-            "properties": {
-              "accent": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
-              "largeControls": { "type": "boolean" }
-            }
-          },
-          "result": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": ["accepted"],
-            "properties": { "accepted": { "type": "boolean" } }
-          },
-          "timeoutMs": 5000,
-          "cancellable": true
-        }
-      }
-    ]
+      "result": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["accepted"],
+        "properties": { "accepted": { "type": "boolean" } }
+      },
+      "timeoutMs": 5000,
+      "cancellable": true
+    }
   }
+]
 }

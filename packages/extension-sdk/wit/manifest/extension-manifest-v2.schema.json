@@ -7,13 +7,10 @@
   "required": ["schemaVersion", "id", "version", "metadata"],
   "allOf": [{
     "if": {
-      "required": ["contributions"],
-      "properties": { "contributions": {
-        "required": ["implements"],
-        "properties": { "implements": { "type": "array", "contains": {
-          "type": "object", "required": ["contract"], "properties": { "contract": { "pattern": "^agent-runtime@" } }
-        } } }
-      } }
+      "required": ["provides"],
+      "properties": { "provides": { "type": "array", "contains": {
+        "type": "object", "required": ["type"], "properties": { "type": { "pattern": "^agent-runtime@" } }
+      } } }
     },
     "then": {
       "required": ["permissions"],
@@ -50,7 +47,11 @@
       "type": "array",
       "items": { "$ref": "#/$defs/ExtensionConfigurationRef" }
     },
-    "contributions": { "$ref": "#/$defs/ExtensionContributions" },
+    "provides": {
+      "type": "array",
+      "description": "Everything the extension provides, one entry per provided item; each entry names its type (a versioned extension contract such as data-source@1).",
+      "items": { "$ref": "#/$defs/ProvidesEntry" }
+    },
     "nativeDependencies": { "type": "array", "items": { "$ref": "#/$defs/ExtensionNativeDependency" } }
   },
   "$defs": {
@@ -256,19 +257,12 @@
       },
       "allOf": [{ "if": { "required": ["ui"] }, "then": { "required": ["uiDigest"] } }]
     },
-    "ExtensionContributions": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "implements": { "type": "array", "items": { "$ref": "#/$defs/ImplementsEntry" } }
-      }
-    },
     "ContractReference": {
       "type": "string",
       "description": "<contract-id>@<major>, for example llm-provider@1. The contract id names a definition under contracts/extensions/contracts/<contract-id>.contract.json.",
       "pattern": "^[a-z][a-z0-9-]*@[1-9][0-9]*$"
     },
-    "ImplementsRuntime": {
+    "ProvidesRuntime": {
       "type": "string",
       "description": "How the host executes an implementation. workflow, declarative-http and sandboxed-process are accepted by this schema but rejected by the validator until the host ships them.",
       "enum": [
@@ -276,15 +270,15 @@
         "tools-host", "native-operation", "local-process", "sandboxed-web", "declarative"
       ]
     },
-    "ImplementsEntry": {
+    "ProvidesEntry": {
       "type": "object",
-      "description": "One implementation of a versioned extension contract. contributions.implements is the only way to declare contributions. fields carries the contract-specific contributionFields and is validated against the contract definition, entry carries runtime-specific wiring (for example workflowPackage and operations).",
+      "description": "One thing the extension provides: an implementation of the versioned extension contract named by type. provides is the only way to declare what an extension offers. fields carries the contract-specific contributionFields and is validated against the contract definition, entry carries runtime-specific wiring (for example workflowPackage and operations).",
       "additionalProperties": false,
-      "required": ["id", "contract", "runtime"],
+      "required": ["id", "type", "runtime"],
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{1,127}$" },
-        "contract": { "$ref": "#/$defs/ContractReference" },
-        "runtime": { "$ref": "#/$defs/ImplementsRuntime" },
+        "type": { "$ref": "#/$defs/ContractReference" },
+        "runtime": { "$ref": "#/$defs/ProvidesRuntime" },
         "component": { "type": "string", "minLength": 1 },
         "world": { "type": "string" },
         "entry": { "type": "object" },

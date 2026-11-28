@@ -112,12 +112,12 @@ function requireContributionPermission(manifest, permissionId, scopeKey, require
   checkedContributionPermissions += 1;
 }
 
-// A package declares contributions only as contributions.implements[]; the contract id selects the permission.
+// A package declares provided entries as provides[]; the contract id selects the permission.
 const UI_CONTRACTS = new Set(['ui-surface', 'sandboxed-web-ui', 'a2ui-surface', 'theme']);
 
 function validateContributionPermissions(manifest, label) {
-  for (const item of manifest.contributions?.implements ?? []) {
-    const contract = String(item.contract ?? '').split('@')[0];
+  for (const item of manifest.provides ?? []) {
+    const contract = String(item.type ?? '').split('@')[0];
     const fields = item.fields ?? {};
     if (UI_CONTRACTS.has(contract)) {
       requireContributionPermission(manifest, 'ui.surface', 'contributions', [item.id], label);

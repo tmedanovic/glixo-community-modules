@@ -29,25 +29,23 @@
       }
     ]
   },
-  "contributions": {
-    "implements": [
-      {
-        "id": "prompt-redactor",
-        "contract": "message-middleware@1",
-        "runtime": "wasm-component",
-        "component": "redactor",
-        "world": "glixo:contribution/contribution@1.0.0",
-        "configuration": "redaction-rules",
-        "fields": {
-          "hooks": ["before-provider"],
-          "order": -100,
-          "failurePolicy": "block",
-          "timeoutMs": 1000,
-          "maxBytes": 65536
-        }
-      }
-    ]
-  },
+  "provides": [
+  {
+    "id": "prompt-redactor",
+    "type": "message-middleware@1",
+    "runtime": "wasm-component",
+    "component": "redactor",
+    "world": "glixo:contribution/contribution@1.0.0",
+    "configuration": "redaction-rules",
+    "fields": {
+      "hooks": ["before-provider"],
+      "order": -100,
+      "failurePolicy": "block",
+      "timeoutMs": 1000,
+      "maxBytes": 65536
+    }
+  }
+],
   "configurations": [
     {
       "id": "redaction-rules",

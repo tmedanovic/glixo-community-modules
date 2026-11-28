@@ -150,8 +150,8 @@ for (const language of languages) {
     || uiComponent.artifact !== 'ui/index.html' || uiComponent.digest !== digest) {
     fail(`${language}: browser component must use the digest-bound static HTML asset`);
   }
-  const implementations = manifest.contributions?.implements ?? [];
-  const surfaceEntry = implementations.find((item) => item.contract === 'sandboxed-web-ui@1' && item.id === 'themed-custom-panel');
+  const implementations = manifest.provides ?? [];
+  const surfaceEntry = implementations.find((item) => item.type === 'sandboxed-web-ui@1' && item.id === 'themed-custom-panel');
   const surface = surfaceEntry && { ...surfaceEntry.fields, component: surfaceEntry.component };
   if (!surfaceEntry || surfaceEntry.runtime !== 'sandboxed-web' || surface.uiTier !== 'sandboxed-web' || surface.origin !== 'opaque-extension'
     || surface.component !== 'panel-ui' || !surface.placements?.includes('settings.extensions')
@@ -162,7 +162,7 @@ for (const language of languages) {
   if (!guestComponent || guestComponent.runtime !== 'wasm-component' || guestComponent.world !== 'glixo:contribution/contribution@1.0.0') {
     fail(`${language}: action guest must be a separate contribution-world WASM component`);
   }
-  const actionEntry = implementations.find((item) => item.contract === 'action@1' && item.id === 'save-preferences');
+  const actionEntry = implementations.find((item) => item.type === 'action@1' && item.id === 'save-preferences');
   const action = actionEntry && { ...actionEntry.fields, component: actionEntry.component };
   if (!action || actionEntry.runtime !== 'wasm-component' || action.component !== 'panel-actions' || !action.placements?.includes('settings.extensions')) {
     fail(`${language}: save-preferences must route to the contribution guest at the panel placement`);

@@ -30,108 +30,106 @@
       }
     ]
   },
-  "contributions": {
-    "implements": [
-      {
-        "id": "storage",
-        "contract": "tool@1",
-        "runtime": "wasm-component",
-        "component": "storage",
-        "world": "glixo:contribution/contribution@1.0.0",
-        "fields": {
-          "description": "Get, set, list, or delete bounded values in the approved workspace-storage test namespace.",
-          "inputSchema": {
-            "oneOf": [
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "required": ["operation", "key"],
-                "properties": {
-                  "operation": { "const": "get" },
-                  "key": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$" }
-                }
-              },
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "required": ["operation", "key", "value"],
-                "properties": {
-                  "operation": { "const": "set" },
-                  "key": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$" },
-                  "value": { "type": "string", "maxLength": 4096 }
-                }
-              },
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "required": ["operation"],
-                "properties": {
-                  "operation": { "const": "list" },
-                  "prefix": { "type": "string", "pattern": "^(?:[a-z0-9][a-z0-9._-]{0,63})?$" }
-                }
-              },
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "required": ["operation", "key"],
-                "properties": {
-                  "operation": { "const": "delete" },
-                  "key": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$" }
-                }
-              }
-            ]
+  "provides": [
+  {
+    "id": "storage",
+    "type": "tool@1",
+    "runtime": "wasm-component",
+    "component": "storage",
+    "world": "glixo:contribution/contribution@1.0.0",
+    "fields": {
+      "description": "Get, set, list, or delete bounded values in the approved workspace-storage test namespace.",
+      "inputSchema": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["operation", "key"],
+            "properties": {
+              "operation": { "const": "get" },
+              "key": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$" }
+            }
           },
-          "outputSchema": {
-            "oneOf": [
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "required": ["operation", "key", "value"],
-                "properties": {
-                  "operation": { "const": "get" },
-                  "key": { "type": "string" },
-                  "value": { "type": ["string", "null"] }
-                }
-              },
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "required": ["operation", "key", "stored"],
-                "properties": {
-                  "operation": { "const": "set" },
-                  "key": { "type": "string" },
-                  "stored": { "const": true }
-                }
-              },
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "required": ["operation", "prefix", "keys"],
-                "properties": {
-                  "operation": { "const": "list" },
-                  "prefix": { "type": "string" },
-                  "keys": { "type": "array", "maxItems": 100, "items": { "type": "string" } }
-                }
-              },
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "required": ["operation", "key", "deleted"],
-                "properties": {
-                  "operation": { "const": "delete" },
-                  "key": { "type": "string" },
-                  "deleted": { "type": "boolean" }
-                }
-              }
-            ]
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["operation", "key", "value"],
+            "properties": {
+              "operation": { "const": "set" },
+              "key": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$" },
+              "value": { "type": "string", "maxLength": 4096 }
+            }
           },
-          "safety": "mutating",
-          "timeoutMs": 5000,
-          "cancellable": false,
-          "idempotent": false,
-          "confirmation": "invoke"
-        }
-      }
-    ]
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["operation"],
+            "properties": {
+              "operation": { "const": "list" },
+              "prefix": { "type": "string", "pattern": "^(?:[a-z0-9][a-z0-9._-]{0,63})?$" }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["operation", "key"],
+            "properties": {
+              "operation": { "const": "delete" },
+              "key": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$" }
+            }
+          }
+        ]
+      },
+      "outputSchema": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["operation", "key", "value"],
+            "properties": {
+              "operation": { "const": "get" },
+              "key": { "type": "string" },
+              "value": { "type": ["string", "null"] }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["operation", "key", "stored"],
+            "properties": {
+              "operation": { "const": "set" },
+              "key": { "type": "string" },
+              "stored": { "const": true }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["operation", "prefix", "keys"],
+            "properties": {
+              "operation": { "const": "list" },
+              "prefix": { "type": "string" },
+              "keys": { "type": "array", "maxItems": 100, "items": { "type": "string" } }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["operation", "key", "deleted"],
+            "properties": {
+              "operation": { "const": "delete" },
+              "key": { "type": "string" },
+              "deleted": { "type": "boolean" }
+            }
+          }
+        ]
+      },
+      "safety": "mutating",
+      "timeoutMs": 5000,
+      "cancellable": false,
+      "idempotent": false,
+      "confirmation": "invoke"
+    }
   }
+]
 }
