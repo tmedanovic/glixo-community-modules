@@ -159,7 +159,7 @@ for (const language of languages) {
     || surface.assets?.length !== 1 || surface.assets[0]?.digest !== digest) {
     fail(`${language}: manifest surface must bind the sandboxed panel, static asset, supported placement and declared action`);
   }
-  if (!guestComponent || guestComponent.runtime !== 'wasm-component' || guestComponent.world !== 'glixo:contribution/contribution@1.0.0') {
+  if (!guestComponent || guestComponent.runtime !== 'wasm-component' || guestComponent.world !== 'glixo:contribution/contribution@2.0.0') {
     fail(`${language}: action guest must be a separate contribution-world WASM component`);
   }
   const actionEntry = implementations.find((item) => item.type === 'action@1' && item.id === 'save-preferences');

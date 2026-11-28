@@ -6,14 +6,14 @@
     "name": "{{NAME}}",
     "description": "Counts Unicode words and characters for workflow text."
   },
-  "compatibility": { "schema": 2, "witWorld": "glixo:contribution/contribution@1.0.0" },
+  "compatibility": { "schema": 2, "witWorld": "glixo:contribution/contribution@2.0.0" },
   "components": [
     {
       "id": "text-stats",
       "cell": "server",
       "runtime": "wasm-component",
       "artifact": "dist/glixo-extension.component.wasm",
-      "world": "glixo:contribution/contribution@1.0.0"
+      "world": "glixo:contribution/contribution@2.0.0"
     }
   ],
   "permissions": {
@@ -31,7 +31,7 @@
     "type": "tool@1",
     "runtime": "wasm-component",
     "component": "text-stats",
-    "world": "glixo:contribution/contribution@1.0.0",
+    "world": "glixo:contribution/contribution@2.0.0",
     "fields": {
       "description": "Count words and Unicode scalar characters in workflow text.",
       "inputSchema": {

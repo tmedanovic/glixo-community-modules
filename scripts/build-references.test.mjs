@@ -21,7 +21,7 @@ function fixture(stepCwd = '.', projectDeclaration) {
   }));
   const output = 'dist/glixo-extension.component.wasm';
   const declaration = projectDeclaration ?? { schemaVersion: 1, components: [
-    { id: 'sample-component', source: 'guest.ts', recipe: 'contribution-typescript-v1', world: 'glixo:contribution/contribution@1.0.0' },
+    { id: 'sample-component', source: 'guest.ts', recipe: 'contribution-typescript-v1', world: 'glixo:contribution/contribution@2.0.0' },
   ] };
   writeFileSync(join(project, 'glixo.project.json'), JSON.stringify(declaration));
   for (const component of declaration.components ?? []) {
@@ -35,7 +35,7 @@ function fixture(stepCwd = '.', projectDeclaration) {
   const verification = "if(require('node:fs').readFileSync('dist/glixo-extension.component.wasm','utf8')!=='component')process.exit(2)";
   mkdirSync(join(root, 'packages', 'extension-sdk'), { recursive: true });
   writeFileSync(join(root, 'packages', 'extension-sdk', 'support-matrix.json'), JSON.stringify({ recipes: {
-    'contribution-typescript-v1': { language: 'typescript', world: 'glixo:contribution/contribution@1.0.0', build: {
+    'contribution-typescript-v1': { language: 'typescript', world: 'glixo:contribution/contribution@2.0.0', build: {
       steps: [{ tool: 'node', args: ['-e', create], cwd: stepCwd, output }],
       verification: { tool: 'node', args: ['-e', verification], cwd: '.', output },
     } },

@@ -4,7 +4,7 @@
   "components": [
     {
       "language": "go",
-      "world": "glixo:contribution/contribution@1.0.0",
+      "world": "glixo:contribution/contribution@2.0.0",
       "id": "mail-watch",
       "recipe": "contribution-go-v1",
       "artifact": "dist/glixo-extension.component.wasm"

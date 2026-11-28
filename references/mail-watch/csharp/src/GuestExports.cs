@@ -1,17 +1,17 @@
 using System.Text.Json;
 using Glixo.ExtensionSdk.Http;
 using Glixo.ExtensionSdk.State;
-using ContributionWorld.wit.Exports.glixo.contribution.v1_0_0;
-using ContributionWorld.wit.Imports.glixo.contribution.v1_0_0;
+using ContributionWorld.wit.Exports.glixo.contribution.v2_0_0;
+using ContributionWorld.wit.Imports.glixo.host.v1_0_0;
 using Http = ContributionWorld.wit.Imports.glixo.http.v3_0_0;
 
-namespace ContributionWorld.wit.Exports.glixo.contribution.v1_0_0;
+namespace ContributionWorld.wit.Exports.glixo.contribution.v2_0_0;
 
 public static class GuestExportsImpl
 {
     private sealed class HostBroker : IBroker
     {
-        public uint Start(BrokerRequest request) => Http.IBrokerImports.HttpStart(new Http.ITypesImports.HttpRequest(
+        public uint Start(BrokerRequest request) => IGlixoImports.HttpStart(new Http.ITypesImports.HttpRequest(
             request.Url,
             request.Method,
             request.Headers.Select(header => new Http.ITypesImports.Header(header.Name, header.Value)).ToList(),
@@ -26,21 +26,21 @@ public static class GuestExportsImpl
             request.AuthHeader,
             request.AuthScheme));
 
-        public ushort Status(uint handle) => Http.IBrokerImports.HttpStatus(handle);
-        public IReadOnlyList<Header> ResponseHeaders(uint handle) => Http.IBrokerImports.HttpResponseHeaders(handle)
+        public ushort Status(uint handle) => IGlixoImports.HttpStatus(handle);
+        public IReadOnlyList<Header> ResponseHeaders(uint handle) => IGlixoImports.HttpResponseHeaders(handle)
             .Select(header => new Header(header.name, header.value))
             .ToArray();
-        public byte[]? Read(uint handle, uint maxBytes) => Http.IBrokerImports.HttpRead(handle, maxBytes);
-        public void Cancel(uint handle) => Http.IBrokerImports.HttpCancel(handle);
-        public void Drop(uint handle) => Http.IBrokerImports.HttpDrop(handle);
+        public byte[]? Read(uint handle, uint maxBytes) => IGlixoImports.HttpRead(handle, maxBytes);
+        public void Cancel(uint handle) => IGlixoImports.HttpCancel(handle);
+        public void Drop(uint handle) => IGlixoImports.HttpDrop(handle);
     }
 
     private sealed class HostState : IScopedState
     {
-        public string? Get(string key) => IBrokerImports.StateGet(key);
-        public void Set(string key, string value) => IBrokerImports.StateSet(key, value);
-        public IReadOnlyList<string> List(string prefix) => IBrokerImports.StateList(prefix);
-        public bool Delete(string key) => IBrokerImports.StateDelete(key);
+        public string? Get(string key) => IGlixoImports.StateGet(key);
+        public void Set(string key, string value) => IGlixoImports.StateSet(key, value);
+        public IReadOnlyList<string> List(string prefix) => IGlixoImports.StateList(prefix);
+        public bool Delete(string key) => IGlixoImports.StateDelete(key);
     }
 
     public static string Invoke(string requestJson)
@@ -54,7 +54,7 @@ public static class GuestExportsImpl
         }
         catch (Exception error)
         {
-            try { IBrokerImports.Log("error", error.Message[..Math.Min(error.Message.Length, 240)]); }
+            try { IGlixoImports.Log("error", error.Message[..Math.Min(error.Message.Length, 240)]); }
             catch { /* Best-effort diagnostic import. */ }
             throw new ContributionWorld.WitException<string>(error.Message[..Math.Min(error.Message.Length, 240)], 0);
         }

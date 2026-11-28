@@ -1,7 +1,7 @@
 {
   "fixtureId": "mail-watch-graph-delta-host-v1",
   "classification": "fixture-only; no mailbox, credential, DNS, or network access",
-  "world": "glixo:contribution/contribution@1.0.0",
+  "world": "glixo:contribution/contribution@2.0.0",
   "entry": "guest.invoke",
   "guestRequestContext": {
     "resourceHandles": {

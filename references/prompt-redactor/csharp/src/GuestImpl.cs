@@ -2,7 +2,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace ContributionWorld.wit.Exports.glixo.contribution.v1_0_0;
+namespace ContributionWorld.wit.Exports.glixo.contribution.v2_0_0;
 
 public static class GuestExportsImpl
 {

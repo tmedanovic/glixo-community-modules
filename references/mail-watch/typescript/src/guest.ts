@@ -1,9 +1,7 @@
 import {
   httpStart, httpStatus, httpResponseHeaders, httpRead, httpCancel, httpDrop,
-} from "glixo:http/broker@3.0.0";
-import {
   stateGet, stateSet, stateList, stateDelete, log,
-} from "glixo:contribution/broker@1.0.0";
+} from "glixo:host/glixo@1.0.0";
 import type { Broker, BrokerRequest, Header, Result } from "@glixo/extension-sdk/http";
 import type { ScopedState } from "@glixo/extension-sdk/state";
 import type { MailServiceRequest, MailServiceResult } from "./mail-watch.js";

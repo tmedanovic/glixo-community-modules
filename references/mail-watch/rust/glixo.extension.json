@@ -7,7 +7,7 @@
   "components": [
     {
       "artifact": "dist/glixo-extension.component.wasm",
-      "world": "glixo:contribution/contribution@1.0.0",
+      "world": "glixo:contribution/contribution@2.0.0",
       "entry": "guest.invoke",
       "cell": "server",
       "id": "mail-watch",
@@ -63,7 +63,7 @@
     "type": "background-service@1",
     "runtime": "wasm-component",
     "component": "mail-watch",
-    "world": "glixo:contribution/contribution@1.0.0",
+    "world": "glixo:contribution/contribution@2.0.0",
     "configuration": "mail-watch",
     "fields": {
       "cell": "server",

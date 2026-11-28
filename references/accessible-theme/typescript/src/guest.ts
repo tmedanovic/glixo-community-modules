@@ -1,4 +1,4 @@
-import { stateSet } from 'glixo:contribution/broker@1.0.0';
+import { stateSet } from 'glixo:host/glixo@1.0.0';
 import { handleSavePreferences, type HostEnvelope, type ScopedState } from './handler.js';
 
 const state: ScopedState = { set(key, value) { stateSet(key, value); } };

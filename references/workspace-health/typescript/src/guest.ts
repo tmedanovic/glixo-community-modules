@@ -1,4 +1,4 @@
-import { workspaceSearch } from 'glixo:contribution/broker@1.0.0';
+import { workspaceSearch } from 'glixo:host/glixo@1.0.0';
 import { handleWorkspaceHealth, type HostEnvelope, type WorkspaceReader } from './handler.js';
 
 const workspace: WorkspaceReader = {

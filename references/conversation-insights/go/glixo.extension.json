@@ -14,7 +14,7 @@
       "cell": "server",
       "runtime": "wasm-component",
       "artifact": "dist/glixo-extension.component.wasm",
-      "world": "glixo:contribution/contribution@1.0.0"
+      "world": "glixo:contribution/contribution@2.0.0"
     }
   ],
   "permissions": {
@@ -31,7 +31,7 @@
     "type": "message-middleware@1",
     "runtime": "wasm-component",
     "component": "insights",
-    "world": "glixo:contribution/contribution@1.0.0",
+    "world": "glixo:contribution/contribution@2.0.0",
     "fields": {
       "hooks": ["committed", "completed"],
       "order": 100,

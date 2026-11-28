@@ -3,7 +3,7 @@ package export_glixo_contribution_guest
 import (
 	"errors"
 
-	"github.com/glixo-community/glixo-contribution-guest-go/generated/wit/glixo_contribution_broker"
+	"github.com/glixo-community/glixo-contribution-guest-go/generated/wit/glixo_host_glixo"
 	"github.com/glixo-community/glixo-contribution-guest-go/internal/documentindex"
 	"github.com/tmedanovic/glixo-community-modules/packages/extension-sdk/go/workspace"
 	types "go.bytecodealliance.org/pkg/wit/types"
@@ -12,7 +12,7 @@ import (
 type hostWorkspace struct{}
 
 func (hostWorkspace) Search(handle, query string, limit uint32) (string, error) {
-	result := glixo_contribution_broker.WorkspaceSearch(handle, query, limit)
+	result := glixo_host_glixo.WorkspaceSearch(handle, query, limit)
 	if result.Tag() == types.ResultErr {
 		return "", errors.New(result.Err())
 	}
@@ -20,7 +20,7 @@ func (hostWorkspace) Search(handle, query string, limit uint32) (string, error) 
 }
 
 func (hostWorkspace) Read(handle, path string, maxBytes uint32) (string, error) {
-	result := glixo_contribution_broker.WorkspaceRead(handle, path, maxBytes)
+	result := glixo_host_glixo.WorkspaceRead(handle, path, maxBytes)
 	if result.Tag() == types.ResultErr {
 		return "", errors.New(result.Err())
 	}

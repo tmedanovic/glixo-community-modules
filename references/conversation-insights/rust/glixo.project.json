@@ -5,7 +5,7 @@
       "id": "insights",
       "source": "src/lib.rs",
       "recipe": "contribution-rust-v1",
-      "world": "glixo:contribution/contribution@1.0.0"
+      "world": "glixo:contribution/contribution@2.0.0"
     }
   ]
 }

@@ -11,7 +11,7 @@
     "http": "glixo:http@3.0.0",
     "llmTypes": "glixo:llm-types@3.0.0",
     "providerWorld": "glixo:llm-provider-compat@3.0.0",
-    "contributionWorld": "glixo:contribution@1.0.0"
+    "contributionWorld": "glixo:contribution@2.0.0"
   },
   "goldenFixtures": {
     "ollamaProtocol": "references/_shared/test-vectors/ollama",
@@ -372,7 +372,7 @@
     },
     "contribution-rust-v1": {
       "language": "rust",
-      "world": "glixo:contribution/contribution@1.0.0",
+      "world": "glixo:contribution/contribution@2.0.0",
       "artifact": "dist/glixo-extension.component.wasm",
       "build": {
         "steps": [
@@ -415,7 +415,7 @@
     },
     "contribution-go-v1": {
       "language": "go",
-      "world": "glixo:contribution/contribution@1.0.0",
+      "world": "glixo:contribution/contribution@2.0.0",
       "artifact": "dist/glixo-extension.component.wasm",
       "build": {
         "steps": [
@@ -467,7 +467,7 @@
     },
     "contribution-csharp-v1": {
       "language": "csharp",
-      "world": "glixo:contribution/contribution@1.0.0",
+      "world": "glixo:contribution/contribution@2.0.0",
       "artifact": "dist/glixo-extension.component.wasm",
       "build": {
         "steps": [
@@ -522,7 +522,7 @@
     },
     "contribution-typescript-v1": {
       "language": "typescript",
-      "world": "glixo:contribution/contribution@1.0.0",
+      "world": "glixo:contribution/contribution@2.0.0",
       "artifact": "dist/glixo-extension.component.wasm",
       "build": {
         "steps": [

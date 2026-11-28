@@ -9,10 +9,10 @@ const MAX_VALUE_BYTES: usize = 4096;
 
 struct HostState;
 impl ScopedState for HostState {
-    fn get(&mut self, key: &str) -> Result<Option<String>, String> { glixo::contribution::broker::state_get(key) }
-    fn set(&mut self, key: &str, value: &str) -> Result<(), String> { glixo::contribution::broker::state_set(key, value) }
-    fn list(&mut self, prefix: &str) -> Result<Vec<String>, String> { glixo::contribution::broker::state_list(prefix) }
-    fn delete(&mut self, key: &str) -> Result<bool, String> { glixo::contribution::broker::state_delete(key) }
+    fn get(&mut self, key: &str) -> Result<Option<String>, String> { glixo::host::glixo::state_get(key) }
+    fn set(&mut self, key: &str, value: &str) -> Result<(), String> { glixo::host::glixo::state_set(key, value) }
+    fn list(&mut self, prefix: &str) -> Result<Vec<String>, String> { glixo::host::glixo::state_list(prefix) }
+    fn delete(&mut self, key: &str) -> Result<bool, String> { glixo::host::glixo::state_delete(key) }
 }
 
 fn valid_key(value: &str) -> bool {

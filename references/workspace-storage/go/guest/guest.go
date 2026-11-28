@@ -3,7 +3,7 @@ package guest
 import (
 	"fmt"
 
-	"github.com/glixo-community/glixo-contribution-guest-go/generated/wit/glixo_contribution_broker"
+	"github.com/glixo-community/glixo-contribution-guest-go/generated/wit/glixo_host_glixo"
 	"github.com/glixo-community/glixo-contribution-guest-go/storage"
 	wit_types "go.bytecodealliance.org/pkg/wit/types"
 )
@@ -11,24 +11,24 @@ import (
 type hostState struct{}
 
 func (hostState) Get(key string) (string, bool, error) {
-	result := glixo_contribution_broker.StateGet(key)
+	result := glixo_host_glixo.StateGet(key)
 	if result.IsErr() { return "", false, fmt.Errorf("%s", result.Err()) }
 	value := result.Ok()
 	if value.IsNone() { return "", false, nil }
 	return value.Some(), true, nil
 }
 func (hostState) Set(key, value string) error {
-	result := glixo_contribution_broker.StateSet(key, value)
+	result := glixo_host_glixo.StateSet(key, value)
 	if result.IsErr() { return fmt.Errorf("%s", result.Err()) }
 	return nil
 }
 func (hostState) List(prefix string) ([]string, error) {
-	result := glixo_contribution_broker.StateList(prefix)
+	result := glixo_host_glixo.StateList(prefix)
 	if result.IsErr() { return nil, fmt.Errorf("%s", result.Err()) }
 	return result.Ok(), nil
 }
 func (hostState) Delete(key string) (bool, error) {
-	result := glixo_contribution_broker.StateDelete(key)
+	result := glixo_host_glixo.StateDelete(key)
 	if result.IsErr() { return false, fmt.Errorf("%s", result.Err()) }
 	return result.Ok(), nil
 }

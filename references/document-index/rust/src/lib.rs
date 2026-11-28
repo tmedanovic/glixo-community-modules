@@ -148,10 +148,10 @@ struct GuestImpl;
 struct HostWorkspace;
 impl Workspace for HostWorkspace {
     fn search(&mut self, handle: &str, query: &str, limit: u32) -> Result<String, String> {
-        glixo::contribution::broker::workspace_search(handle, query, limit)
+        glixo::host::glixo::workspace_search(handle, query, limit)
     }
     fn read(&mut self, handle: &str, path: &str, max_bytes: u32) -> Result<String, String> {
-        glixo::contribution::broker::workspace_read(handle, path, max_bytes)
+        glixo::host::glixo::workspace_read(handle, path, max_bytes)
     }
 }
 

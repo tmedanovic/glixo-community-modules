@@ -33,29 +33,29 @@ impl Broker for HostBroker {
             auth_header: request.auth_header,
             auth_scheme: request.auth_scheme,
         };
-        glixo::http::broker::http_start(&wit_request)
+        glixo::host::glixo::http_start(&wit_request)
     }
 
     fn status(&mut self, handle: u32) -> Result<u16, String> {
-        glixo::http::broker::http_status(handle)
+        glixo::host::glixo::http_status(handle)
     }
 
     fn response_headers(&mut self, handle: u32) -> Result<Vec<Header>, String> {
-        glixo::http::broker::http_response_headers(handle).map(|headers| headers.into_iter()
+        glixo::host::glixo::http_response_headers(handle).map(|headers| headers.into_iter()
             .map(|header| Header { name: header.name, value: header.value }).collect())
     }
 
     fn read(&mut self, handle: u32, max_bytes: u32) -> Result<Option<Vec<u8>>, String> {
-        glixo::http::broker::http_read(handle, max_bytes)
+        glixo::host::glixo::http_read(handle, max_bytes)
             .map(|chunk| chunk.map(|bytes| bytes.into_iter().map(|byte| byte as u8).collect()))
     }
 
     fn cancel(&mut self, handle: u32) {
-        glixo::http::broker::http_cancel(handle)
+        glixo::host::glixo::http_cancel(handle)
     }
 
     fn drop_response(&mut self, handle: u32) {
-        glixo::http::broker::http_drop(handle)
+        glixo::host::glixo::http_drop(handle)
     }
 }
 
@@ -63,19 +63,19 @@ struct HostState;
 
 impl ScopedState for HostState {
     fn get(&mut self, key: &str) -> Result<Option<String>, String> {
-        glixo::contribution::broker::state_get(key)
+        glixo::host::glixo::state_get(key)
     }
 
     fn set(&mut self, key: &str, value: &str) -> Result<(), String> {
-        glixo::contribution::broker::state_set(key, value)
+        glixo::host::glixo::state_set(key, value)
     }
 
     fn list(&mut self, prefix: &str) -> Result<Vec<String>, String> {
-        glixo::contribution::broker::state_list(prefix)
+        glixo::host::glixo::state_list(prefix)
     }
 
     fn delete(&mut self, key: &str) -> Result<bool, String> {
-        glixo::contribution::broker::state_delete(key)
+        glixo::host::glixo::state_delete(key)
     }
 }
 

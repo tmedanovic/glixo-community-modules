@@ -1,4 +1,4 @@
-import { stateDelete, stateGet, stateList, stateSet } from 'glixo:contribution/broker@1.0.0';
+import { stateDelete, stateGet, stateList, stateSet } from 'glixo:host/glixo@1.0.0';
 import { handleStorage, type HostEnvelope, type ScopedState } from './handler.js';
 
 const state: ScopedState = {

@@ -8,10 +8,10 @@ const STORAGE_KEY: &str = "accessible-theme/preferences/current";
 
 struct HostState;
 impl ScopedState for HostState {
-    fn get(&mut self, key: &str) -> Result<Option<String>, String> { glixo::contribution::broker::state_get(key) }
-    fn set(&mut self, key: &str, value: &str) -> Result<(), String> { glixo::contribution::broker::state_set(key, value) }
-    fn list(&mut self, prefix: &str) -> Result<Vec<String>, String> { glixo::contribution::broker::state_list(prefix) }
-    fn delete(&mut self, key: &str) -> Result<bool, String> { glixo::contribution::broker::state_delete(key) }
+    fn get(&mut self, key: &str) -> Result<Option<String>, String> { glixo::host::glixo::state_get(key) }
+    fn set(&mut self, key: &str, value: &str) -> Result<(), String> { glixo::host::glixo::state_set(key, value) }
+    fn list(&mut self, prefix: &str) -> Result<Vec<String>, String> { glixo::host::glixo::state_list(prefix) }
+    fn delete(&mut self, key: &str) -> Result<bool, String> { glixo::host::glixo::state_delete(key) }
 }
 
 pub fn save_preferences(request_json: &str, state: &mut impl ScopedState) -> Result<String, String> {

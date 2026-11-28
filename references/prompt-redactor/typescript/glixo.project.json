@@ -5,7 +5,7 @@
       "id": "redactor",
       "source": "src/guest.ts",
       "recipe": "contribution-typescript-v1",
-      "world": "glixo:contribution/contribution@1.0.0"
+      "world": "glixo:contribution/contribution@2.0.0"
     }
   ]
 }

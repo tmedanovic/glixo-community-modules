@@ -14,7 +14,7 @@
       "cell": "server",
       "runtime": "wasm-component",
       "artifact": "dist/glixo-extension.component.wasm",
-      "world": "glixo:contribution/contribution@1.0.0"
+      "world": "glixo:contribution/contribution@2.0.0"
     }
   ],
   "permissions": {

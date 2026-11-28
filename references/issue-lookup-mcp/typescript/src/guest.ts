@@ -1,4 +1,4 @@
-import { httpCancel, httpDrop, httpRead, httpResponseHeaders, httpStart, httpStatus } from "glixo:http/broker@3.0.0";
+import { httpCancel, httpDrop, httpRead, httpResponseHeaders, httpStart, httpStatus } from "glixo:host/glixo@1.0.0";
 import type { Broker } from "@glixo/extension-sdk/http";
 import { lookupIssue } from "./handler.js";
 

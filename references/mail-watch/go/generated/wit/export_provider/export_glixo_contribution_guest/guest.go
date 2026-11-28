@@ -4,8 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/glixo-community/glixo-contribution-guest-go/generated/wit/glixo_contribution_broker"
-	"github.com/glixo-community/glixo-contribution-guest-go/generated/wit/glixo_http_broker"
+	"github.com/glixo-community/glixo-contribution-guest-go/generated/wit/glixo_host_glixo"
 	withttp "github.com/glixo-community/glixo-contribution-guest-go/generated/wit/glixo_http_types"
 	"github.com/glixo-community/glixo-contribution-guest-go/mailwatch"
 	"github.com/tmedanovic/glixo-community-modules/packages/extension-sdk/go/httpbroker"
@@ -50,7 +49,7 @@ func (hostBroker) HTTPStart(request httpbroker.Request) (uint32, error) {
 		EndpointHandle: toString(request.EndpointHandle), SecretHandle: toString(request.SecretHandle),
 		AuthHeader: toString(request.AuthHeader), AuthScheme: toString(request.AuthScheme),
 	}
-	result := glixo_http_broker.HttpStart(witRequest)
+	result := glixo_host_glixo.HttpStart(witRequest)
 	if result.IsErr() {
 		return 0, fmt.Errorf("%s", result.Err())
 	}
@@ -58,7 +57,7 @@ func (hostBroker) HTTPStart(request httpbroker.Request) (uint32, error) {
 }
 
 func (hostBroker) HTTPStatus(handle uint32) (uint16, error) {
-	result := glixo_http_broker.HttpStatus(handle)
+	result := glixo_host_glixo.HttpStatus(handle)
 	if result.IsErr() {
 		return 0, fmt.Errorf("%s", result.Err())
 	}
@@ -66,7 +65,7 @@ func (hostBroker) HTTPStatus(handle uint32) (uint16, error) {
 }
 
 func (hostBroker) HTTPResponseHeaders(handle uint32) ([]httpbroker.Header, error) {
-	result := glixo_http_broker.HttpResponseHeaders(handle)
+	result := glixo_host_glixo.HttpResponseHeaders(handle)
 	if result.IsErr() {
 		return nil, fmt.Errorf("%s", result.Err())
 	}
@@ -79,7 +78,7 @@ func (hostBroker) HTTPResponseHeaders(handle uint32) ([]httpbroker.Header, error
 }
 
 func (hostBroker) HTTPRead(handle, maxBytes uint32) ([]byte, bool, error) {
-	result := glixo_http_broker.HttpRead(handle, maxBytes)
+	result := glixo_host_glixo.HttpRead(handle, maxBytes)
 	if result.IsErr() {
 		return nil, false, fmt.Errorf("%s", result.Err())
 	}
@@ -90,13 +89,13 @@ func (hostBroker) HTTPRead(handle, maxBytes uint32) ([]byte, bool, error) {
 	return chunk.Some(), true, nil
 }
 
-func (hostBroker) HTTPCancel(handle uint32) { glixo_http_broker.HttpCancel(handle) }
-func (hostBroker) HTTPDrop(handle uint32)   { glixo_http_broker.HttpDrop(handle) }
+func (hostBroker) HTTPCancel(handle uint32) { glixo_host_glixo.HttpCancel(handle) }
+func (hostBroker) HTTPDrop(handle uint32)   { glixo_host_glixo.HttpDrop(handle) }
 
 type hostState struct{}
 
 func (hostState) Get(key string) (string, bool, error) {
-	result := glixo_contribution_broker.StateGet(key)
+	result := glixo_host_glixo.StateGet(key)
 	if result.IsErr() {
 		return "", false, fmt.Errorf("%s", result.Err())
 	}
@@ -108,7 +107,7 @@ func (hostState) Get(key string) (string, bool, error) {
 }
 
 func (hostState) Set(key, value string) error {
-	result := glixo_contribution_broker.StateSet(key, value)
+	result := glixo_host_glixo.StateSet(key, value)
 	if result.IsErr() {
 		return fmt.Errorf("%s", result.Err())
 	}
@@ -116,7 +115,7 @@ func (hostState) Set(key, value string) error {
 }
 
 func (hostState) List(prefix string) ([]string, error) {
-	result := glixo_contribution_broker.StateList(prefix)
+	result := glixo_host_glixo.StateList(prefix)
 	if result.IsErr() {
 		return nil, fmt.Errorf("%s", result.Err())
 	}
@@ -124,7 +123,7 @@ func (hostState) List(prefix string) ([]string, error) {
 }
 
 func (hostState) Delete(key string) (bool, error) {
-	result := glixo_contribution_broker.StateDelete(key)
+	result := glixo_host_glixo.StateDelete(key)
 	if result.IsErr() {
 		return false, fmt.Errorf("%s", result.Err())
 	}
@@ -143,7 +142,7 @@ func Invoke(requestJSON string) abitypes.Result[string, string] {
 		if len(message) > 240 {
 			message = message[:240]
 		}
-		_ = glixo_contribution_broker.Log("error", message)
+		_ = glixo_host_glixo.Log("error", message)
 		return abitypes.Err[string, string](message)
 	}
 	encoded, err := json.Marshal(result)

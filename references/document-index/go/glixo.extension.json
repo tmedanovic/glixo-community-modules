@@ -6,14 +6,14 @@
     "name": "{{NAME}}",
     "description": "Searches selected-workspace paths and returns small UTF-8 excerpts from matching files."
   },
-  "compatibility": { "schema": 2, "witWorld": "glixo:contribution/contribution@1.0.0" },
+  "compatibility": { "schema": 2, "witWorld": "glixo:contribution/contribution@2.0.0" },
   "components": [
     {
       "id": "search",
       "cell": "server",
       "runtime": "wasm-component",
       "artifact": "dist/glixo-extension.component.wasm",
-      "world": "glixo:contribution/contribution@1.0.0"
+      "world": "glixo:contribution/contribution@2.0.0"
     }
   ],
   "permissions": {
@@ -41,7 +41,7 @@
     "type": "data-source@1",
     "runtime": "wasm-component",
     "component": "search",
-    "world": "glixo:contribution/contribution@1.0.0",
+    "world": "glixo:contribution/contribution@2.0.0",
     "fields": {
       "querySchema": {
         "type": "object",

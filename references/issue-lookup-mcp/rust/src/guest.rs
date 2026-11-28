@@ -16,19 +16,19 @@ impl Broker for HostBroker {
             accepted_status_max: request.accepted_status_max, endpoint_handle: request.endpoint_handle,
             secret_handle: request.secret_handle, auth_header: request.auth_header, auth_scheme: request.auth_scheme,
         };
-        glixo::http::broker::http_start(&wit_request)
+        glixo::host::glixo::http_start(&wit_request)
     }
-    fn status(&mut self, handle: u32) -> Result<u16, String> { glixo::http::broker::http_status(handle) }
+    fn status(&mut self, handle: u32) -> Result<u16, String> { glixo::host::glixo::http_status(handle) }
     fn response_headers(&mut self, handle: u32) -> Result<Vec<Header>, String> {
-        glixo::http::broker::http_response_headers(handle).map(|headers| headers.into_iter()
+        glixo::host::glixo::http_response_headers(handle).map(|headers| headers.into_iter()
             .map(|h| Header { name: h.name, value: h.value }).collect())
     }
     fn read(&mut self, handle: u32, max_bytes: u32) -> Result<Option<Vec<u8>>, String> {
-        glixo::http::broker::http_read(handle, max_bytes)
+        glixo::host::glixo::http_read(handle, max_bytes)
             .map(|chunk| chunk.map(|bytes| bytes.into_iter().map(|byte| byte as u8).collect()))
     }
-    fn cancel(&mut self, handle: u32) { glixo::http::broker::http_cancel(handle); }
-    fn drop_response(&mut self, handle: u32) { glixo::http::broker::http_drop(handle); }
+    fn cancel(&mut self, handle: u32) { glixo::host::glixo::http_cancel(handle); }
+    fn drop_response(&mut self, handle: u32) { glixo::host::glixo::http_drop(handle); }
 }
 
 struct Component;

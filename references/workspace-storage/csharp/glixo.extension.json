@@ -6,14 +6,14 @@
     "name": "{{NAME}}",
     "description": "Demonstrates prefix-scoped Glixo extension storage in an isolated test namespace."
   },
-  "compatibility": { "schema": 2, "witWorld": "glixo:contribution/contribution@1.0.0" },
+  "compatibility": { "schema": 2, "witWorld": "glixo:contribution/contribution@2.0.0" },
   "components": [
     {
       "id": "storage",
       "cell": "server",
       "runtime": "wasm-component",
       "artifact": "dist/glixo-extension.component.wasm",
-      "world": "glixo:contribution/contribution@1.0.0"
+      "world": "glixo:contribution/contribution@2.0.0"
     }
   ],
   "permissions": {
@@ -36,7 +36,7 @@
     "type": "tool@1",
     "runtime": "wasm-component",
     "component": "storage",
-    "world": "glixo:contribution/contribution@1.0.0",
+    "world": "glixo:contribution/contribution@2.0.0",
     "fields": {
       "description": "Get, set, list, or delete bounded values in the approved workspace-storage test namespace.",
       "inputSchema": {

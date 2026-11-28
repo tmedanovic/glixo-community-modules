@@ -1,3 +1,3 @@
-declare module 'glixo:contribution/broker@1.0.0' {
+declare module 'glixo:host/glixo@1.0.0' {
   export function workspaceSearch(handle: string, query: string, limit: number): string;
 }

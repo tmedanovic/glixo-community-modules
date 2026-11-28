@@ -14,6 +14,6 @@
     "storageCompat": "glixo:storage-provider-compat@3.0.0",
     "storageAsync": "glixo:storage-provider-async@3.0.0",
     "http": "glixo:http@3.0.0",
-    "contribution": "glixo:contribution@1.0.0"
+    "contribution": "glixo:contribution@2.0.0"
   }
 }
