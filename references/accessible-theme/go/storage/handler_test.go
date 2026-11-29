@@ -14,7 +14,7 @@ var _ state.Store = memoryState{}
 
 func TestActionPersistsValidatedPreference(t *testing.T) {
 	state := memoryState{}
-	request := `{"kind":"actions","contributionId":"save-preferences","input":{"accent":"#10B981","largeControls":true},"context":{"sessionId":"contribution:save-preferences"}}`
+	request := `{"kind":"action","contributionId":"save-preferences","input":{"accent":"#10B981","largeControls":true},"context":{"sessionId":"contribution:save-preferences"}}`
 	got, err := Handle(request, state)
 	if err != nil || got != `{"accepted":true}` { t.Fatalf("Handle() = %q, %v", got, err) }
 	if state[storageKey] != `{"accent":"#10b981","largeControls":true}` { t.Fatalf("stored value = %q", state[storageKey]) }
@@ -22,7 +22,7 @@ func TestActionPersistsValidatedPreference(t *testing.T) {
 
 func TestInvalidPreferenceDoesNotWrite(t *testing.T) {
 	state := memoryState{}
-	request := `{"kind":"actions","contributionId":"save-preferences","input":{"accent":"url(#bad)","largeControls":true},"context":{"sessionId":"contribution:save-preferences"}}`
+	request := `{"kind":"action","contributionId":"save-preferences","input":{"accent":"url(#bad)","largeControls":true},"context":{"sessionId":"contribution:save-preferences"}}`
 	if _, err := Handle(request, state); err == nil { t.Fatal("invalid accent was accepted") }
 	if len(state) != 0 { t.Fatalf("invalid input wrote state: %#v", state) }
 }

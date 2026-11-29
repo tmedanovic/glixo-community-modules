@@ -2,7 +2,7 @@ export const ACTION_ID = 'save-preferences';
 export const STORAGE_KEY = 'accessible-theme/preferences/current';
 
 export interface HostEnvelope {
-  readonly kind: 'actions';
+  readonly kind: 'action';
   readonly contributionId: string;
   readonly configuration?: unknown;
   readonly input: { readonly accent?: unknown; readonly largeControls?: unknown };
@@ -12,7 +12,7 @@ export interface HostEnvelope {
 export interface ScopedState { set(key: string, value: string): void; }
 
 export function handleSavePreferences(envelope: HostEnvelope, state: ScopedState): { accepted: true } {
-  if (envelope.kind !== 'actions' || envelope.contributionId !== ACTION_ID) throw new Error('contribution_mismatch');
+  if (envelope.kind !== 'action' || envelope.contributionId !== ACTION_ID) throw new Error('contribution_mismatch');
   if (typeof envelope.context?.sessionId !== 'string' || envelope.context.sessionId.trim() === '') throw new Error('session_context_missing');
   const input = envelope.input;
   const accent = input?.accent;

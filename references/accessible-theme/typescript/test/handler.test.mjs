@@ -8,7 +8,7 @@ class MemoryState {
 }
 
 const request = (input) => ({
-  kind: 'actions', contributionId: 'save-preferences', configuration: {}, input,
+  kind: 'action', contributionId: 'save-preferences', configuration: {}, input,
   context: { sessionId: 'contribution:save-preferences', resourceHandles: {}, endpoints: [] },
 });
 

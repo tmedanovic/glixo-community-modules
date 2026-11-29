@@ -75,10 +75,10 @@
     "type": "action@1",
     "runtime": "wasm-component",
     "component": "panel-actions",
+    "context": "project",
     "fields": {
       "title": "Save appearance preference",
       "placements": ["settings.extensions"],
-      "context": "project",
       "parameters": {
         "type": "object",
         "additionalProperties": false,

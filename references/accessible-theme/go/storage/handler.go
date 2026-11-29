@@ -24,7 +24,7 @@ func Handle(requestJSON string, store state.Store) (string, error) {
 	if len([]byte(requestJSON)) > 32*1024 { return "", errors.New("action_payload_too_large") }
 	var request envelope
 	if err := json.Unmarshal([]byte(requestJSON), &request); err != nil { return "", errors.New("action_envelope_invalid") }
-	if request.Kind != "actions" || request.ContributionID != actionID { return "", errors.New("contribution_mismatch") }
+	if request.Kind != "action" || request.ContributionID != actionID { return "", errors.New("contribution_mismatch") }
 	if strings.TrimSpace(request.Context.SessionID) == "" { return "", errors.New("session_context_missing") }
 	var input map[string]json.RawMessage
 	if err := json.Unmarshal(request.Input, &input); err != nil || len(input) != 2 { return "", errors.New("preferences_invalid") }

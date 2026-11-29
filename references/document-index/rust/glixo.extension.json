@@ -21,7 +21,7 @@
       {
         "id": "data.query",
         "scope": { "sources": ["search"], "maxResults": 20 },
-        "reason": "Allow this bounded workspace data source to return up to twenty path matches."
+        "reason": "Allow this bounded workspace source to return up to twenty path matches."
       },
       {
         "id": "fs.workspace.search",
@@ -38,7 +38,7 @@
   "provides": [
   {
     "id": "search",
-    "type": "data-source@1",
+    "type": "source@1",
     "runtime": "wasm-component",
     "component": "search",
     "world": "glixo:contribution/contribution@2.0.0",

@@ -15,7 +15,7 @@ public static class PreferenceAction
         if (System.Text.Encoding.UTF8.GetByteCount(requestJson) > 32 * 1024) throw new InvalidOperationException("action_payload_too_large");
         using var document = JsonDocument.Parse(requestJson, new JsonDocumentOptions { MaxDepth = 16 });
         var envelope = document.RootElement;
-        if (ReadString(envelope, "kind") != "actions" || ReadString(envelope, "contributionId") != ActionId)
+        if (ReadString(envelope, "kind") != "action" || ReadString(envelope, "contributionId") != ActionId)
             throw new InvalidOperationException("contribution_mismatch");
         if (!envelope.TryGetProperty("context", out var context) || string.IsNullOrWhiteSpace(ReadString(context, "sessionId")))
             throw new InvalidOperationException("session_context_missing");

@@ -17,7 +17,7 @@ impl ScopedState for HostState {
 pub fn save_preferences(request_json: &str, state: &mut impl ScopedState) -> Result<String, String> {
     if request_json.len() > 32 * 1024 { return Err("action_payload_too_large".into()); }
     let envelope: glixo_extension_sdk::guest::GuestEnvelope<Value> = serde_json::from_str(request_json).map_err(|_| "action_envelope_invalid")?;
-    if envelope.kind != "actions" || envelope.contribution_id != ACTION_ID {
+    if envelope.kind != "action" || envelope.contribution_id != ACTION_ID {
         return Err("contribution_mismatch".into());
     }
     if envelope.context.session_id.trim().is_empty() { return Err("session_context_missing".into()); }
@@ -55,7 +55,7 @@ mod tests {
         fn delete(&mut self, key: &str) -> Result<bool, String> { Ok(self.0.remove(key).is_some()) }
     }
     fn envelope(accent: &str) -> String {
-        json!({"kind":"actions","contributionId":ACTION_ID,"configuration":{},"input":{"accent":accent,"largeControls":true},"context":{"sessionId":"contribution:save-preferences","resourceHandles":{},"endpoints":[]}}).to_string()
+        json!({"kind":"action","contributionId":ACTION_ID,"configuration":{},"input":{"accent":accent,"largeControls":true},"context":{"sessionId":"contribution:save-preferences","resourceHandles":{},"endpoints":[]}}).to_string()
     }
     #[test]
     fn persists_only_validated_preferences_in_extension_namespace() {
@@ -72,7 +72,7 @@ mod tests {
     #[test]
     fn requires_host_stamped_session_context_before_storage_write() {
         let mut state = MemoryState::default();
-        let request = json!({"kind":"actions","contributionId":ACTION_ID,"configuration":{},"input":{"accent":"#AABBCC","largeControls":true},"context":{"sessionId":""}}).to_string();
+        let request = json!({"kind":"action","contributionId":ACTION_ID,"configuration":{},"input":{"accent":"#AABBCC","largeControls":true},"context":{"sessionId":""}}).to_string();
         assert_eq!(save_preferences(&request, &mut state).unwrap_err(), "session_context_missing");
         assert!(state.0.is_empty());
     }

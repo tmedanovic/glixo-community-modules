@@ -12,7 +12,7 @@ using (var result = JsonDocument.Parse(Health.Invoke("""{"kind":"tool","contribu
     Assert(workspace.Queries.Single() == ("host-handle", "", 100u), "only host-stamped handle and bounded path inventory");
 }
 workspace.Queries.Clear();
-using (var result = JsonDocument.Parse(Index.Invoke("""{"kind":"data-source","contributionId":"search","input":{"query":"cs","excerptBytes":3},"context":{"resourceHandles":{"workspace":"host-handle"}}}""", workspace)))
+using (var result = JsonDocument.Parse(Index.Invoke("""{"kind":"source","contributionId":"search","input":{"query":"cs","excerptBytes":3},"context":{"resourceHandles":{"workspace":"host-handle"}}}""", workspace)))
 {
     Assert(result.RootElement.GetProperty("items")[0].GetProperty("excerpt").GetString() == "a", "UTF-8 excerpt does not split a multibyte character");
     Assert(result.RootElement.GetProperty("items")[1].GetProperty("excerpt").ValueKind == JsonValueKind.Null, "large file isn't read");
