@@ -31,15 +31,17 @@
       }
     ]
   },
-  "configurations": [
+  "provides": [
     {
       "id": "issue-lookup",
-      "scope": "installation",
-      "schema": "configuration.schema.json",
-      "schemaDigest": "sha256:67fbae7ab73a4af2edf41deb2de8980eb67453f8dc7b5f688a82b45c0bb6e87b"
-    }
-  ],
-  "provides": [
+      "type": "config@1",
+      "runtime": "declarative",
+      "fields": {
+        "scope": "installation",
+        "schema": "configuration.schema.json",
+        "schemaDigest": "sha256:67fbae7ab73a4af2edf41deb2de8980eb67453f8dc7b5f688a82b45c0bb6e87b"
+      }
+    },
   {
     "id": "issue-lookup",
     "type": "tool@1",

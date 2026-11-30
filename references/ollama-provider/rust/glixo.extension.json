@@ -22,14 +22,6 @@
       "world": "glixo:llm-provider-compat/provider-compat@3.0.0"
     }
   ],
-  "configurations": [
-    {
-      "id": "provider-account",
-      "scope": "account",
-      "schema": "schemas/account.json",
-      "schemaDigest": "sha256:5aaa75f7217711b2dc33c71aad0d61c8ef6cae1579ed3ccbb11739ffbb86d29c"
-    }
-  ],
   "permissions": {
     "requested": [
       {
@@ -44,6 +36,16 @@
     ]
   },
   "provides": [
+    {
+      "id": "provider-account",
+      "type": "config@1",
+      "runtime": "declarative",
+      "fields": {
+        "scope": "account",
+        "schema": "schemas/account.json",
+        "schemaDigest": "sha256:5aaa75f7217711b2dc33c71aad0d61c8ef6cae1579ed3ccbb11739ffbb86d29c"
+      }
+    },
   {
     "id": "default",
     "type": "llm-provider@1",

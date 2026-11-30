@@ -30,6 +30,16 @@
     ]
   },
   "provides": [
+    {
+      "id": "redaction-rules",
+      "type": "config@1",
+      "runtime": "declarative",
+      "fields": {
+        "scope": "account",
+        "schema": "configuration.schema.json",
+        "schemaDigest": "sha256:22f3bcf29981668e32044e0857a5dec73f3f560ad21aea97b96ce94c80404095"
+      }
+    },
   {
     "id": "prompt-redactor",
     "type": "message-middleware@1",
@@ -45,13 +55,5 @@
       "maxBytes": 65536
     }
   }
-],
-  "configurations": [
-    {
-      "id": "redaction-rules",
-      "scope": "account",
-      "schema": "configuration.schema.json",
-      "schemaDigest": "sha256:22f3bcf29981668e32044e0857a5dec73f3f560ad21aea97b96ce94c80404095"
-    }
-  ]
+]
 }
