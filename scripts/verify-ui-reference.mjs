@@ -167,7 +167,7 @@ for (const language of languages) {
   if (!action || actionEntry.runtime !== 'wasm-component' || action.component !== 'panel-actions' || !action.placements?.includes('settings.extensions')) {
     fail(`${language}: save-preferences must route to the contribution guest at the panel placement`);
   }
-  if (action?.context !== 'project') fail(`${language}: persistent settings action must require the host-stamped project context`);
+  if (actionEntry?.context !== 'project') fail(`${language}: persistent settings action must require the host-stamped project context`);
   if (manifest.permissions?.requested?.find((permission) => permission.id === 'storage.extension')?.scope?.prefixes?.join() !== 'accessible-theme/preferences/') {
     fail(`${language}: preference persistence must stay inside its declared extension storage prefix`);
   }
