@@ -25,32 +25,33 @@
       { "type": "mail.received", "schema": "event.schema.json", "schemaVersion": 1, "scope": "account", "reason": "Notify Glixo workflows and account notifications about new Inbox metadata." }
     ]
   },
-  "configurations": [
-    { "id": "mail-watch", "scope": "account", "schema": "configuration.schema.json", "schemaDigest": "sha256:bb7c0fe55b80eafc277be22cc0fc901e5ff265da895ec28974bb5ae820db7f08" }
-  ],
-  "contributions": {
-    "implements": [
-      {
-        "id": "mail-watch",
-        "contract": "background-service@1",
-        "runtime": "wasm-component",
-        "component": "mail-watch",
-        "configuration": "mail-watch",
-        "world": "glixo:contribution/contribution@2.0.0",
-        "fields": {
-          "cell": "server",
-          "archetype": "scheduled",
-          "schedule": { "intervalMs": 60000 },
-          "activation": "grant",
-          "quota": 1,
-          "retry": 3,
-          "idempotent": true,
-          "health": "export",
-          "shutdown": "graceful",
-          "timeoutMs": 5000,
-          "export": "guest.invoke"
-        }
+  "provides": [
+    {
+      "id": "mail-watch",
+      "type": "config@1",
+      "runtime": "declarative",
+      "fields": { "scope": "account", "schema": "configuration.schema.json", "schemaDigest": "sha256:bb7c0fe55b80eafc277be22cc0fc901e5ff265da895ec28974bb5ae820db7f08" }
+    },
+    {
+      "id": "mail-watch",
+      "type": "background-service@1",
+      "runtime": "wasm-component",
+      "component": "mail-watch",
+      "configuration": "mail-watch",
+      "world": "glixo:contribution/contribution@2.0.0",
+      "fields": {
+        "cell": "server",
+        "archetype": "scheduled",
+        "schedule": { "intervalMs": 60000 },
+        "activation": "grant",
+        "quota": 1,
+        "retry": 3,
+        "idempotent": true,
+        "health": "export",
+        "shutdown": "graceful",
+        "timeoutMs": 5000,
+        "export": "guest.invoke"
       }
-    ]
-  }
+    }
+  ]
 }

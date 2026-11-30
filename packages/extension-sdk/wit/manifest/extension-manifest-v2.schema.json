@@ -43,10 +43,6 @@
     },
     "permissions": { "$ref": "#/$defs/ExtensionPermissions" },
     "events": { "$ref": "#/$defs/ExtensionEvents" },
-    "configurations": {
-      "type": "array",
-      "items": { "$ref": "#/$defs/ExtensionConfigurationRef" }
-    },
     "provides": {
       "type": "array",
       "description": "Everything the extension provides, one entry per provided item; each entry names its type (a versioned extension contract such as data-source@1).",
@@ -242,20 +238,6 @@
         },
         "reason": { "type": "string", "minLength": 1 }
       }
-    },
-    "ExtensionConfigurationRef": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["id", "scope", "schema", "schemaDigest"],
-      "properties": {
-        "id": { "type": "string", "minLength": 1 },
-        "scope": { "type": "string", "enum": ["installation", "account", "user", "workspace", "project", "session"] },
-        "schema": { "type": "string" },
-        "schemaDigest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
-        "ui": { "type": "string" },
-        "uiDigest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
-      },
-      "allOf": [{ "if": { "required": ["ui"] }, "then": { "required": ["uiDigest"] } }]
     },
     "ContractReference": {
       "type": "string",
