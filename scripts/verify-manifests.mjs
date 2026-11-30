@@ -225,14 +225,14 @@ for (const reference of index.references) {
     validatePermissionRequests(manifest, `${reference.id}/${language}`);
     validateContributionPermissions(manifest, `${reference.id}/${language}`);
 
-    for (const configuration of manifest.configurations ?? []) {
+    for (const configuration of (manifest.provides ?? []).filter((entry) => entry.type === 'config@1')) {
       const digest = validateDeclaredSchema(
         reference,
         language,
         projectRoot,
-        configuration.schema,
+        configuration.fields?.schema,
         `${reference.id}/${language}/configuration/${configuration.id}`,
-        configuration.schemaDigest,
+        configuration.fields?.schemaDigest,
       );
       requireFamilyDigest(configurationDigests, configuration.id, digest, `${reference.id}/${language}/configuration/${configuration.id}`);
     }
