@@ -20,7 +20,7 @@ Console.WriteLine("Workspace Storage C# checks passed (set/get/list/delete, name
 return;
 
 JsonElement Invoke(string operation, string fields) => StorageHandler.Handle(
-    "{\"kind\":\"tools\",\"contributionId\":\"storage\",\"input\":{\"operation\":"
+    "{\"kind\":\"tool\",\"contributionId\":\"storage\",\"input\":{\"operation\":"
         + JsonSerializer.Serialize(operation) + "," + fields + "}}",
     state);
 bool Throws(Action action, string code)
