@@ -9,93 +9,286 @@
       "id": "code",
       "kind": "custom-code",
       "codeLanguage": "typescript",
-      "code": "const keyPattern = /^[a-z0-9][a-z0-9._-]{0,63}$/;\nconst next: Record<string, string> = { ...(store ?? {}) };\nconst checked = (k: unknown): string => {\n  if (typeof k !== \"string\" || !keyPattern.test(k)) throw \"storage_key_invalid\";\n  return k;\n};"
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  let { store }: { store: any } = context.trigger as any;\n  const keyPattern = /^[a-z0-9][a-z0-9._-]{0,63}$/;\n  const next: Record<string, string> = { ...(store ?? {}) };\n  const checked = (k: unknown): string => {\n    if (typeof k !== \"string\" || !keyPattern.test(k)) throw \"storage_key_invalid\";\n    return k;\n  };\n  return { next };\n}",
+      "input": "input",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "next": {}
+        },
+        "required": [
+          "next"
+        ]
+      }
     },
     {
       "id": "if",
       "kind": "condition",
       "condition": {
-        "op": "custom",
-        "code": "operation === \"get\""
+        "op": "eq",
+        "left": {
+          "kind": "reference",
+          "ref": "$trigger.operation"
+        },
+        "right": {
+          "kind": "literal",
+          "value": "get"
+        }
       }
     },
     {
       "id": "code_2",
       "kind": "custom-code",
       "codeLanguage": "typescript",
-      "code": "const k = checked(key);"
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  let { key }: { key: string } = context.trigger as any;\n  const keyPattern = /^[a-z0-9][a-z0-9._-]{0,63}$/;\n  const checked = (k: unknown): string => {\n    if (typeof k !== \"string\" || !keyPattern.test(k)) throw \"storage_key_invalid\";\n    return k;\n  };\n  const k = checked(key);\n  return { k };\n}",
+      "input": "input",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "k": {}
+        },
+        "required": [
+          "k"
+        ]
+      }
     },
     {
       "id": "return",
       "kind": "custom-code",
       "codeLanguage": "typescript",
-      "code": "return { result: { operation, key: k, value: k in next ? next[k] : null }, store: next };"
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  let { k, next } = context.input as any;\n  let { operation }: { operation: any } = context.trigger as any;\n  return { result: { operation, key: k, value: k in next ? next[k] : null }, store: next };\n}",
+      "input": "input",
+      "inputBindings": {
+        "k": "$.nodes.code_2.output.k",
+        "next": "$.nodes.code.output.next"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "k": {},
+          "next": {}
+        },
+        "required": [
+          "k",
+          "next"
+        ]
+      }
     },
     {
       "id": "if_2",
       "kind": "condition",
       "condition": {
-        "op": "custom",
-        "code": "operation === \"set\""
+        "op": "eq",
+        "left": {
+          "kind": "reference",
+          "ref": "$trigger.operation"
+        },
+        "right": {
+          "kind": "literal",
+          "value": "set"
+        }
       }
     },
     {
       "id": "code_3",
       "kind": "custom-code",
       "codeLanguage": "typescript",
-      "code": "const k = checked(key);\nif (typeof value !== \"string\") throw \"value_string_required\";\nif (value.length > 4096) throw \"value_too_large\";\nnext[k] = value;"
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  let { next } = context.input as any;\n  let { key, value }: { key: string; value: string } = context.trigger as any;\n  next = JSON.parse(JSON.stringify(next));\n  const keyPattern = /^[a-z0-9][a-z0-9._-]{0,63}$/;\n  const checked = (k: unknown): string => {\n    if (typeof k !== \"string\" || !keyPattern.test(k)) throw \"storage_key_invalid\";\n    return k;\n  };\n  const k = checked(key);\n  if (typeof value !== \"string\") throw \"value_string_required\";\n  if (value.length > 4096) throw \"value_too_large\";\n  next[k] = value;\n  return { k, next };\n}",
+      "input": "input",
+      "inputBindings": {
+        "next": "$.nodes.code.output.next"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "next": {}
+        },
+        "required": [
+          "next"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "k": {},
+          "next": {}
+        },
+        "required": [
+          "k",
+          "next"
+        ]
+      }
     },
     {
       "id": "return_2",
       "kind": "custom-code",
       "codeLanguage": "typescript",
-      "code": "return { result: { operation, key: k, stored: true }, store: next };"
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  let { k, next } = context.input as any;\n  let { operation }: { operation: any } = context.trigger as any;\n  return { result: { operation, key: k, stored: true }, store: next };\n}",
+      "input": "input",
+      "inputBindings": {
+        "k": "$.nodes.code_3.output.k",
+        "next": "$.nodes.code_3.output.next"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "k": {},
+          "next": {}
+        },
+        "required": [
+          "k",
+          "next"
+        ]
+      }
     },
     {
       "id": "if_3",
       "kind": "condition",
       "condition": {
-        "op": "custom",
-        "code": "operation === \"list\""
+        "op": "eq",
+        "left": {
+          "kind": "reference",
+          "ref": "$trigger.operation"
+        },
+        "right": {
+          "kind": "literal",
+          "value": "list"
+        }
       }
     },
     {
       "id": "code_4",
       "kind": "custom-code",
       "codeLanguage": "typescript",
-      "code": "const wanted = prefix ?? \"\";\nif (wanted !== \"\" && !keyPattern.test(wanted)) throw \"key_prefix_invalid\";\nconst keys = Object.keys(next).filter((k) => k.startsWith(wanted)).sort().slice(0, 100);"
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  let { next } = context.input as any;\n  let { prefix }: { prefix: string } = context.trigger as any;\n  const keyPattern = /^[a-z0-9][a-z0-9._-]{0,63}$/;\n  const wanted = prefix ?? \"\";\n  if (wanted !== \"\" && !keyPattern.test(wanted)) throw \"key_prefix_invalid\";\n  const keys = Object.keys(next).filter((k) => k.startsWith(wanted)).sort().slice(0, 100);\n  return { wanted, keys };\n}",
+      "input": "input",
+      "inputBindings": {
+        "next": "$.nodes.code.output.next"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "next": {}
+        },
+        "required": [
+          "next"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "wanted": {},
+          "keys": {}
+        },
+        "required": [
+          "wanted",
+          "keys"
+        ]
+      }
     },
     {
       "id": "return_3",
       "kind": "custom-code",
       "codeLanguage": "typescript",
-      "code": "return { result: { operation, prefix: wanted, keys }, store: next };"
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  let { wanted, keys, next } = context.input as any;\n  let { operation }: { operation: any } = context.trigger as any;\n  return { result: { operation, prefix: wanted, keys }, store: next };\n}",
+      "input": "input",
+      "inputBindings": {
+        "wanted": "$.nodes.code_4.output.wanted",
+        "keys": "$.nodes.code_4.output.keys",
+        "next": "$.nodes.code.output.next"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "wanted": {},
+          "keys": {},
+          "next": {}
+        },
+        "required": [
+          "wanted",
+          "keys",
+          "next"
+        ]
+      }
     },
     {
       "id": "if_4",
       "kind": "condition",
       "condition": {
-        "op": "custom",
-        "code": "operation === \"delete\""
+        "op": "eq",
+        "left": {
+          "kind": "reference",
+          "ref": "$trigger.operation"
+        },
+        "right": {
+          "kind": "literal",
+          "value": "delete"
+        }
       }
     },
     {
       "id": "code_5",
       "kind": "custom-code",
       "codeLanguage": "typescript",
-      "code": "const k = checked(key);\nconst deleted = k in next;\ndelete next[k];"
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  let { next } = context.input as any;\n  let { key }: { key: string } = context.trigger as any;\n  next = JSON.parse(JSON.stringify(next));\n  const keyPattern = /^[a-z0-9][a-z0-9._-]{0,63}$/;\n  const checked = (k: unknown): string => {\n    if (typeof k !== \"string\" || !keyPattern.test(k)) throw \"storage_key_invalid\";\n    return k;\n  };\n  const k = checked(key);\n  const deleted = k in next;\n  delete next[k];\n  return { k, deleted, next };\n}",
+      "input": "input",
+      "inputBindings": {
+        "next": "$.nodes.code.output.next"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "next": {}
+        },
+        "required": [
+          "next"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "k": {},
+          "deleted": {},
+          "next": {}
+        },
+        "required": [
+          "k",
+          "deleted",
+          "next"
+        ]
+      }
     },
     {
       "id": "return_4",
       "kind": "custom-code",
       "codeLanguage": "typescript",
-      "code": "return { result: { operation, key: k, deleted }, store: next };"
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  let { k, deleted, next } = context.input as any;\n  let { operation }: { operation: any } = context.trigger as any;\n  return { result: { operation, key: k, deleted }, store: next };\n}",
+      "input": "input",
+      "inputBindings": {
+        "k": "$.nodes.code_5.output.k",
+        "deleted": "$.nodes.code_5.output.deleted",
+        "next": "$.nodes.code_5.output.next"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "k": {},
+          "deleted": {},
+          "next": {}
+        },
+        "required": [
+          "k",
+          "deleted",
+          "next"
+        ]
+      }
     },
     {
       "id": "code_6",
       "kind": "custom-code",
       "codeLanguage": "typescript",
-      "code": "throw \"storage_operation_invalid\";"
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  throw \"storage_operation_invalid\";\n}",
+      "input": "input"
     }
   ],
   "edges": [
@@ -167,7 +360,14 @@
         "description": "the keys and values kept so far"
       },
       "operation": {
-        "description": "what to do"
+        "description": "what to do",
+        "type": "string",
+        "enum": [
+          "get",
+          "set",
+          "list",
+          "delete"
+        ]
       },
       "key": {
         "type": "string",

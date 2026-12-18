@@ -9,13 +9,41 @@
       "id": "code",
       "kind": "custom-code",
       "codeLanguage": "typescript",
-      "code": "const isWhiteSpace = (scalar: number): boolean =>\n  (scalar >= 0x0009 && scalar <= 0x000d) || scalar === 0x0020 || scalar === 0x0085 || scalar === 0x00a0\n  || scalar === 0x1680 || (scalar >= 0x2000 && scalar <= 0x200a) || scalar === 0x2028 || scalar === 0x2029\n  || scalar === 0x202f || scalar === 0x205f || scalar === 0x3000;\nif (minimumWordLength < 1 || minimumWordLength > 128 || !Number.isInteger(minimumWordLength)) {\n  throw \"minimum_word_length_out_of_range\";\n}\nconst scalars = Array.from(text);\nif (scalars.length > 65536) throw \"text_too_long\";\nlet wordCount = 0;\nlet characterCount = 0;\nlet wordLength = 0;\nfor (const scalar of scalars) {\n  if (isWhiteSpace(scalar.codePointAt(0)!)) {\n    if (includeWhitespace) characterCount += 1;\n    if (wordLength >= minimumWordLength) wordCount += 1;\n    wordLength = 0;\n  } else {\n    characterCount += 1;\n    wordLength += 1;\n  }\n}\nif (wordLength >= minimumWordLength) wordCount += 1;"
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  let { minimumWordLength, text, includeWhitespace }: { minimumWordLength: number; text: string; includeWhitespace: boolean } = context.trigger as any;\n  const isWhiteSpace = (scalar: number): boolean =>\n    (scalar >= 0x0009 && scalar <= 0x000d) || scalar === 0x0020 || scalar === 0x0085 || scalar === 0x00a0\n    || scalar === 0x1680 || (scalar >= 0x2000 && scalar <= 0x200a) || scalar === 0x2028 || scalar === 0x2029\n    || scalar === 0x202f || scalar === 0x205f || scalar === 0x3000;\n  if (minimumWordLength < 1 || minimumWordLength > 128 || !Number.isInteger(minimumWordLength)) {\n    throw \"minimum_word_length_out_of_range\";\n  }\n  const scalars = Array.from(text);\n  if (scalars.length > 65536) throw \"text_too_long\";\n  let wordCount = 0;\n  let characterCount = 0;\n  let wordLength = 0;\n  for (const scalar of scalars) {\n    if (isWhiteSpace(scalar.codePointAt(0)!)) {\n      if (includeWhitespace) characterCount += 1;\n      if (wordLength >= minimumWordLength) wordCount += 1;\n      wordLength = 0;\n    } else {\n      characterCount += 1;\n      wordLength += 1;\n    }\n  }\n  if (wordLength >= minimumWordLength) wordCount += 1;\n  return { wordCount, characterCount };\n}",
+      "input": "input",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "wordCount": {},
+          "characterCount": {}
+        },
+        "required": [
+          "wordCount",
+          "characterCount"
+        ]
+      }
     },
     {
       "id": "return",
       "kind": "custom-code",
       "codeLanguage": "typescript",
-      "code": "return { wordCount, characterCount };"
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  let { wordCount, characterCount } = context.input as any;\n  return { wordCount, characterCount };\n}",
+      "input": "input",
+      "inputBindings": {
+        "wordCount": "$.nodes.code.output.wordCount",
+        "characterCount": "$.nodes.code.output.characterCount"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "wordCount": {},
+          "characterCount": {}
+        },
+        "required": [
+          "wordCount",
+          "characterCount"
+        ]
+      }
     }
   ],
   "edges": [

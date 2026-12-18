@@ -9,13 +9,56 @@
       "id": "code",
       "kind": "custom-code",
       "codeLanguage": "typescript",
-      "code": "if (!Number.isInteger(maxFiles) || maxFiles < 1 || maxFiles > 100) throw \"max_files_out_of_range\";\nconst all = Array.isArray(files) ? files : [];\nconst items = all.slice(0, maxFiles).map((item: any) => ({ path: String(item.path), bytes: Number(item.bytes) }));\nfor (const item of items) {\n  const bad = item.path.length === 0 || item.path.startsWith(\"/\") || item.path.includes(\"\\\\\") || item.path.includes(\":\")\n    || item.path.split(\"/\").some((part: string) => part === \"..\" || part === \".\" || part.length === 0)\n    || !Number.isSafeInteger(item.bytes) || item.bytes < 0;\n  if (bad) throw \"workspace_search_item_invalid\";\n}\nitems.sort((a: any, b: any) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));\nconst counts: Record<string, number> = {};\nfor (const item of items) {\n  const name = item.path.slice(item.path.lastIndexOf(\"/\") + 1);\n  const dot = name.lastIndexOf(\".\");\n  const extension = dot <= 0 ? \"[none]\" : name.slice(dot).toLowerCase();\n  counts[extension] = (counts[extension] ?? 0) + 1;\n}\nconst extensions: Record<string, number> = {};\nfor (const key of Object.keys(counts).sort()) extensions[key] = counts[key];\nconst largestFiles = [...items].sort((a: any, b: any) => b.bytes - a.bytes || (a.path < b.path ? -1 : 1)).slice(0, 10);\nlet sampledBytes = 0;\nfor (const item of items) sampledBytes += item.bytes;"
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  let { maxFiles, files }: { maxFiles: number; files: any } = context.trigger as any;\n  if (!Number.isInteger(maxFiles) || maxFiles < 1 || maxFiles > 100) throw \"max_files_out_of_range\";\n  const all = Array.isArray(files) ? files : [];\n  const items = all.slice(0, maxFiles).map((item: any) => ({ path: String(item.path), bytes: Number(item.bytes) }));\n  for (const item of items) {\n    const bad = item.path.length === 0 || item.path.startsWith(\"/\") || item.path.includes(\"\\\\\") || item.path.includes(\":\")\n      || item.path.split(\"/\").some((part: string) => part === \"..\" || part === \".\" || part.length === 0)\n      || !Number.isSafeInteger(item.bytes) || item.bytes < 0;\n    if (bad) throw \"workspace_search_item_invalid\";\n  }\n  items.sort((a: any, b: any) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));\n  const counts: Record<string, number> = {};\n  for (const item of items) {\n    const name = item.path.slice(item.path.lastIndexOf(\"/\") + 1);\n    const dot = name.lastIndexOf(\".\");\n    const extension = dot <= 0 ? \"[none]\" : name.slice(dot).toLowerCase();\n    counts[extension] = (counts[extension] ?? 0) + 1;\n  }\n  const extensions: Record<string, number> = {};\n  for (const key of Object.keys(counts).sort()) extensions[key] = counts[key] ?? 0;\n  const largestFiles = [...items].sort((a: any, b: any) => b.bytes - a.bytes || (a.path < b.path ? -1 : 1)).slice(0, 10);\n  let sampledBytes = 0;\n  for (const item of items) sampledBytes += item.bytes;\n  return { items, sampledBytes, all, extensions, largestFiles };\n}",
+      "input": "input",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {},
+          "sampledBytes": {},
+          "all": {},
+          "extensions": {},
+          "largestFiles": {}
+        },
+        "required": [
+          "items",
+          "sampledBytes",
+          "all",
+          "extensions",
+          "largestFiles"
+        ]
+      }
     },
     {
       "id": "return",
       "kind": "custom-code",
       "codeLanguage": "typescript",
-      "code": "return { sampledFiles: items.length, sampledBytes, truncated: all.length > maxFiles, extensions, largestFiles };"
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  let { items, sampledBytes, all, extensions, largestFiles } = context.input as any;\n  let { maxFiles }: { maxFiles: number } = context.trigger as any;\n  return { sampledFiles: items.length, sampledBytes, truncated: all.length > maxFiles, extensions, largestFiles };\n}",
+      "input": "input",
+      "inputBindings": {
+        "items": "$.nodes.code.output.items",
+        "sampledBytes": "$.nodes.code.output.sampledBytes",
+        "all": "$.nodes.code.output.all",
+        "extensions": "$.nodes.code.output.extensions",
+        "largestFiles": "$.nodes.code.output.largestFiles"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {},
+          "sampledBytes": {},
+          "all": {},
+          "extensions": {},
+          "largestFiles": {}
+        },
+        "required": [
+          "items",
+          "sampledBytes",
+          "all",
+          "extensions",
+          "largestFiles"
+        ]
+      }
     }
   ],
   "edges": [
@@ -28,7 +71,8 @@
     "type": "object",
     "properties": {
       "files": {
-        "description": "a list of items with a relative path and a size in bytes"
+        "description": "a list of items with a relative path and a size in bytes",
+        "type": "array"
       },
       "maxFiles": {
         "type": "number",

@@ -53,7 +53,7 @@ for (const item of items) {
   counts[extension] = (counts[extension] ?? 0) + 1;
 }
 const extensions: Record<string, number> = {};
-for (const key of Object.keys(counts).sort()) extensions[key] = counts[key];
+for (const key of Object.keys(counts).sort()) extensions[key] = counts[key] ?? 0;
 const largestFiles = [...items].sort((a: any, b: any) => b.bytes - a.bytes || (a.path < b.path ? -1 : 1)).slice(0, 10);
 let sampledBytes = 0;
 for (const item of items) sampledBytes += item.bytes;

@@ -9,38 +9,92 @@
       "id": "code",
       "kind": "custom-code",
       "codeLanguage": "typescript",
-      "code": "if (typeof issueKey !== \"string\" || !/^[A-Z][A-Z0-9]{0,9}-[1-9][0-9]{0,8}$/.test(issueKey)) throw \"issue_key_invalid\";"
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  let { issueKey }: { issueKey: string } = context.trigger as any;\n  if (typeof issueKey !== \"string\" || !/^[A-Z][A-Z0-9]{0,9}-[1-9][0-9]{0,8}$/.test(issueKey)) throw \"issue_key_invalid\";\n  return {  };\n}",
+      "input": "input",
+      "outputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "id": "issueServerApi_post_request",
+      "kind": "custom-code",
+      "label": "Request body",
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  let { issueKey }: { issueKey: string } = context.trigger as any;\n  return {\n    jsonrpc: \"2.0\",\n    id: 1,\n    method: \"tools/call\",\n    params: { name: \"issues.lookup\", arguments: { issueKey } },\n  };\n}",
+      "codeLanguage": "typescript",
+      "input": "input"
     },
     {
       "id": "issueServerApi_post",
-      "kind": "sub-workflow",
-      "subWorkflow": "wdef_1aacb2b61ec18fc1",
-      "label": "issueServerApi.post",
+      "kind": "http-request",
+      "method": "POST",
+      "url": "https://issues.example.test/mcp",
+      "responseMode": "json",
       "variable": "rpc",
-      "props": {
-        "arg0": "/mcp",
-        "arg1": {
-          "$ts": "{\n  jsonrpc: \"2.0\",\n  id: 1,\n  method: \"tools/call\",\n  params: { name: \"issues.lookup\", arguments: { issueKey } },\n}"
-        }
-      }
+      "headers": {
+        "Accept": "application/json",
+        "MCP-Protocol-Version": "2026-07-28",
+        "Mcp-Method": "tools/call",
+        "Mcp-Name": "issues.lookup"
+      },
+      "inputBindings": {
+        "body": "$.nodes.issueServerApi_post_request.output"
+      },
+      "contentType": "application/json"
     },
     {
       "id": "code_2",
       "kind": "custom-code",
       "codeLanguage": "typescript",
-      "code": "if (rpc?.jsonrpc !== \"2.0\" || rpc.id !== 1 || rpc.error !== undefined) throw \"mcp_call_failed\";\nconst content = rpc.result?.content;\nif (!Array.isArray(content)) throw \"mcp_result_content_missing\";\nif (content.length !== 1 || content[0]?.type !== \"text\" || typeof content[0].text !== \"string\") throw \"mcp_result_content_invalid\";"
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  let { rpc } = context.input as any;\n  if (rpc?.jsonrpc !== \"2.0\" || rpc.id !== 1 || rpc.error !== undefined) throw \"mcp_call_failed\";\n  const content = rpc.result?.content;\n  if (!Array.isArray(content)) throw \"mcp_result_content_missing\";\n  if (content.length !== 1 || content[0]?.type !== \"text\" || typeof content[0].text !== \"string\") throw \"mcp_result_content_invalid\";\n  return { content };\n}",
+      "input": "input",
+      "inputBindings": {
+        "rpc": "$.nodes.issueServerApi_post.output.body"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "rpc": {}
+        },
+        "required": [
+          "rpc"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "content": {}
+        },
+        "required": [
+          "content"
+        ]
+      }
     },
     {
       "id": "return",
       "kind": "custom-code",
       "codeLanguage": "typescript",
-      "code": "return { issueKey, summary: content[0].text };"
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  let { content } = context.input as any;\n  let { issueKey }: { issueKey: string } = context.trigger as any;\n  return { issueKey, summary: content[0].text };\n}",
+      "input": "input",
+      "inputBindings": {
+        "content": "$.nodes.code_2.output.content"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "content": {}
+        },
+        "required": [
+          "content"
+        ]
+      }
     }
   ],
   "edges": [
     {
       "from": "code",
-      "to": "issueServerApi_post"
+      "to": "issueServerApi_post_request"
     },
     {
       "from": "issueServerApi_post",
@@ -49,6 +103,10 @@
     {
       "from": "code_2",
       "to": "return"
+    },
+    {
+      "from": "issueServerApi_post_request",
+      "to": "issueServerApi_post"
     }
   ],
   "runInputSchema": {

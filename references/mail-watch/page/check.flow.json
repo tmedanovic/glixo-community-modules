@@ -7,38 +7,82 @@
   "nodes": [
     {
       "id": "mailApi_get",
-      "kind": "sub-workflow",
-      "subWorkflow": "wdef_bc2d34beb4b5b9f8",
-      "label": "mailApi.get",
-      "props": {
-        "arg0": "/health"
+      "kind": "http-request",
+      "method": "GET",
+      "url": "https://mail.example.test/api/v1/health",
+      "responseMode": "json",
+      "headers": {
+        "Accept": "application/json"
       }
     },
     {
       "id": "code",
       "kind": "custom-code",
       "codeLanguage": "typescript",
-      "code": "const { status } = $mailApi_get;"
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  let { mailApi_getResult } = context.input as any;\n  const { status } = mailApi_getResult;\n  return { status };\n}",
+      "input": "input",
+      "inputBindings": {
+        "mailApi_getResult": "$.nodes.mailApi_get.output.body"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mailApi_getResult": {}
+        },
+        "required": [
+          "mailApi_getResult"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {}
+        },
+        "required": [
+          "status"
+        ]
+      }
     },
     {
       "id": "if",
       "kind": "condition",
       "condition": {
-        "op": "custom",
-        "code": "status !== \"ok\""
+        "op": "neq",
+        "left": {
+          "kind": "reference",
+          "ref": "$nodes.code.output.status"
+        },
+        "right": {
+          "kind": "literal",
+          "value": "ok"
+        }
       }
     },
     {
       "id": "return",
       "kind": "custom-code",
       "codeLanguage": "typescript",
-      "code": "return bad(\"The mail service says \" + status);"
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  const bad = (message: string) => ({ ok: false, message });\n  let { status } = context.input as any;\n  return bad(\"The mail service says \" + status);\n}",
+      "input": "input",
+      "inputBindings": {
+        "status": "$.nodes.code.output.status"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {}
+        },
+        "required": [
+          "status"
+        ]
+      }
     },
     {
       "id": "return_2",
       "kind": "custom-code",
       "codeLanguage": "typescript",
-      "code": "return good(\"The mail service answers\");"
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  const good = (message: string) => ({ ok: true, message });\n  return good(\"The mail service answers\");\n}",
+      "input": "input"
     }
   ],
   "edges": [
