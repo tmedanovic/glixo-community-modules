@@ -5,23 +5,6 @@
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "id", "version", "metadata"],
-  "allOf": [{
-    "if": {
-      "required": ["provides"],
-      "properties": { "provides": { "type": "array", "contains": {
-        "type": "object", "required": ["type"], "properties": { "type": { "pattern": "^agent-runtime@" } }
-      } } }
-    },
-    "then": {
-      "required": ["permissions"],
-      "properties": { "permissions": {
-        "required": ["requested"],
-        "properties": { "requested": { "contains": {
-          "type": "object", "required": ["id"], "properties": { "id": { "const": "agent.run" } }
-        } } }
-      } }
-    }
-  }],
   "properties": {
     "$schema": { "type": "string" },
     "schemaVersion": { "type": "integer", "const": 2 },
@@ -45,12 +28,66 @@
     "events": { "$ref": "#/$defs/ExtensionEvents" },
     "provides": {
       "type": "array",
-      "description": "Everything the extension provides, one entry per provided item; each entry names its type (a versioned extension contract such as data-source@1).",
+      "description": "Everything the extension provides, one entry per provided item; each entry names its type (a versioned extension contract such as source@1).",
       "items": { "$ref": "#/$defs/ProvidesEntry" }
     },
+    "parts": { "type": "array", "minItems": 1, "maxItems": 16, "items": { "$ref": "#/$defs/ExtensionPart" } },
     "nativeDependencies": { "type": "array", "items": { "$ref": "#/$defs/ExtensionNativeDependency" } }
   },
   "$defs": {
+    "ExtensionPart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "if": {
+        "required": ["exports"],
+        "properties": { "exports": { "required": ["channels"] } }
+      },
+      "then": { "required": ["component", "componentDigest"] },
+      "dependentRequired": { "commands": ["exports"] },
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$" },
+        "runsOn": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "component": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$" },
+        "componentDigest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "exports": { "$ref": "#/$defs/ExtensionPartExports" },
+        "commands": { "type": "array", "minItems": 1, "maxItems": 32,
+          "description": "Programs the part's component may run in the machine sandbox with process.run. Each file lies in that component's own folder of the package, which is what the machine receives.",
+          "items": { "$ref": "#/$defs/ExtensionPartCommand" } }
+      }
+    },
+    "ExtensionPartCommand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "runtime", "file", "digest"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$" },
+        "runtime": { "const": "node" },
+        "file": { "type": "string", "maxLength": 256,
+          "pattern": "^(?!.*(?:^|/)[.]{1,2}(?:/|$))[A-Za-z0-9._@-]+(?:/[A-Za-z0-9._@-]+)*$" },
+        "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+      }
+    },
+    "ExtensionPartExports": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "calls": { "type": "object" },
+        "channels": { "type": "array", "minItems": 1, "maxItems": 64,
+          "items": { "$ref": "#/$defs/ExtensionChannelExport" } }
+      }
+    },
+    "ExtensionChannelExport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "handlerAbi", "up", "down"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$" },
+        "handlerAbi": { "const": "glixo:contribution/guest@2.0.0#invoke" },
+        "up": { "type": "object" },
+        "down": { "type": "object" }
+      }
+    },
     "ExtensionNativeDependency": {
       "type": "object",
       "additionalProperties": false,
@@ -59,12 +96,7 @@
         "packageId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{1,127}$" },
         "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+" },
         "required": { "type": "boolean" },
-        "serviceAbi": { "type": "string", "anyOf": [
-          { "const": "glixo.shift-jira-import.v1" },
-          { "const": "glixo.shift-microsoft-import.v1" },
-          { "const": "glixo.shift-confluence-read.v1" },
-          { "pattern": "^[a-z0-9][a-z0-9.-]*:[a-z0-9][a-z0-9.-]*/[a-z0-9][a-z0-9.-]*@\\d+\\.\\d+\\.\\d+$" }
-        ] },
+        "serviceAbi": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]*:[a-z0-9][a-z0-9.-]*/[a-z0-9][a-z0-9.-]*@\\d+\\.\\d+\\.\\d+$" },
         "capabilities": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)*$" } },
         "artifacts": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/ExtensionNativeDependencyArtifact" } }
       }
@@ -77,45 +109,6 @@
         "rid": { "type": "string", "pattern": "^[a-z0-9]+-[a-z0-9]+$" },
         "url": { "type": "string", "minLength": 1 },
         "sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
-      }
-    },
-    "JiraAssignedImportNativeOperation": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["operationId", "nativeDependencyId", "serviceAbi"],
-      "properties": {
-        "operationId": { "const": "jira.assigned.import.step" },
-        "nativeDependencyId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{1,127}$" },
-        "serviceAbi": { "const": "glixo.shift-jira-import.v1" }
-      }
-    },
-    "MicrosoftImportNativeOperation": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["operationId", "nativeDependencyId", "serviceAbi"],
-      "properties": {
-        "operationId": { "enum": ["outlook.mail.import.step", "outlook.calendar.import.step", "teams.messages.import.step"] },
-        "nativeDependencyId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{1,127}$" },
-        "serviceAbi": { "const": "glixo.shift-microsoft-import.v1" }
-      }
-    },
-    "ConfluenceQueryNativeOperation": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["operationId", "nativeDependencyId", "serviceAbi"],
-      "properties": {
-        "operationId": { "const": "confluence.context.query" },
-        "nativeDependencyId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{1,127}$" },
-        "serviceAbi": { "const": "glixo.shift-confluence-read.v1" }
-      }
-    },
-    "InstalledEntityActionCompatibility": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["recordType", "inputName"],
-      "properties": {
-        "recordType": { "$ref": "https://schemas.glixo.dev/extensions/ui/entity-action-context.json#/$defs/ExtensionEntityTypeSelector" },
-        "inputName": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$", "not": { "enum": ["constructor", "prototype", "__proto__"] } }
       }
     },
     "ExtensionMetadata": {
@@ -139,7 +132,7 @@
         "packageSignature": { "type": "string" },
         "trustTier": { "type": "string", "enum": ["marketplace", "local-trusted", "admin"] },
         "compositionKind": { "$ref": "#/$defs/PackageCompositionKind" },
-        "productId": { "type": "string", "enum": ["glixo-code", "glixo-os", "glixo-mobile", "glixo-workflow-designer"] }
+        "productId": { "type": "string", "enum": ["glixo-code", "glixo-mobile", "glixo-workflow-designer"] }
       }
     },
     "ExtensionArtifact": {
@@ -254,7 +247,7 @@
     },
     "ProvidesEntry": {
       "type": "object",
-      "description": "One thing the extension provides: an implementation of the versioned extension contract named by type. provides is the only way to declare what an extension offers. fields carries the contract-specific contributionFields and is validated against the contract definition, entry carries runtime-specific wiring (for example workflowPackage and operations).",
+      "description": "One thing the extension provides: an implementation of the versioned extension contract named by type. provides is the only way to declare what an extension offers. fields carries the contract-specific providesFields and is validated against the contract definition, entry carries runtime-specific wiring (for example workflowPackage and operations).",
       "additionalProperties": false,
       "required": ["id", "type", "runtime"],
       "properties": {
@@ -361,7 +354,7 @@
         "maxAssets": { "type": "integer", "minimum": 1, "maximum": 32 }
       }
     },
-    "UiContributionCompatibility": {
+    "UiProvidesCompatibility": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
@@ -395,7 +388,20 @@
       "properties": {
         "monochromeSvg": { "$ref": "#/$defs/ProviderMonochromeSvgAsset" },
         "colorPng": { "$ref": "#/$defs/ProviderColorPngAsset" },
-        "accentColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+        "accentColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "avatar": { "$ref": "#/$defs/ProviderAvatarColors" }
+      }
+    },
+    "ProviderAvatarColors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["discStart", "discEnd", "emblemStart", "emblemEnd"],
+      "properties": {
+        "discStart": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "discMiddle": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "discEnd": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "emblemStart": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "emblemEnd": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
       }
     },
     "ProviderMonochromeSvgAsset": {
