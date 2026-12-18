@@ -39,7 +39,7 @@ for (const item of index.references ?? []) {
 }
 
 // Kept in place, not in the catalogue: the owner decides what happens to these (glixo.md has no theme type yet).
-const heldBack = new Set(['accessible-theme']);
+const heldBack = new Set(['accessible-theme', 'prompt-redactor']);
 // Nothing else may be in an example folder: one format only.
 const forbiddenFolders = new Set(['csharp', 'go', 'rust', 'wit']);
 const forbiddenFiles = new Set(['glixo.extension.json', 'glixo.project.json', 'glixo.module.json', 'reference.json', 'adapter.cjs']);
