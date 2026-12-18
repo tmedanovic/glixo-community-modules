@@ -1,0 +1,45 @@
+{
+  "name": "Count text",
+  "executionProfile": "job",
+  "trigger": {
+    "kind": "manual"
+  },
+  "nodes": [
+    {
+      "id": "code",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "const isWhiteSpace = (scalar: number): boolean =>\n  (scalar >= 0x0009 && scalar <= 0x000d) || scalar === 0x0020 || scalar === 0x0085 || scalar === 0x00a0\n  || scalar === 0x1680 || (scalar >= 0x2000 && scalar <= 0x200a) || scalar === 0x2028 || scalar === 0x2029\n  || scalar === 0x202f || scalar === 0x205f || scalar === 0x3000;\nif (minimumWordLength < 1 || minimumWordLength > 128 || !Number.isInteger(minimumWordLength)) {\n  throw \"minimum_word_length_out_of_range\";\n}\nconst scalars = Array.from(text);\nif (scalars.length > 65536) throw \"text_too_long\";\nlet wordCount = 0;\nlet characterCount = 0;\nlet wordLength = 0;\nfor (const scalar of scalars) {\n  if (isWhiteSpace(scalar.codePointAt(0)!)) {\n    if (includeWhitespace) characterCount += 1;\n    if (wordLength >= minimumWordLength) wordCount += 1;\n    wordLength = 0;\n  } else {\n    characterCount += 1;\n    wordLength += 1;\n  }\n}\nif (wordLength >= minimumWordLength) wordCount += 1;"
+    },
+    {
+      "id": "return",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "return { wordCount, characterCount };"
+    }
+  ],
+  "edges": [
+    {
+      "from": "code",
+      "to": "return"
+    }
+  ],
+  "runInputSchema": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "description": "the text to count"
+      },
+      "includeWhitespace": {
+        "type": "boolean",
+        "description": "whether white space counts as characters"
+      },
+      "minimumWordLength": {
+        "type": "number",
+        "description": "the shortest run that counts as a word, from 1 to 128"
+      }
+    }
+  },
+  "description": "Counts the words and the characters of a text. Words shorter than the minimum length are left out of the word count only. Refuses a text of more than 65,536 characters."
+}
