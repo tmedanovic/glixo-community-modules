@@ -1,0 +1,64 @@
+{
+  "name": "Look up issue",
+  "executionProfile": "job",
+  "trigger": {
+    "kind": "manual"
+  },
+  "nodes": [
+    {
+      "id": "code",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "if (typeof issueKey !== \"string\" || !/^[A-Z][A-Z0-9]{0,9}-[1-9][0-9]{0,8}$/.test(issueKey)) throw \"issue_key_invalid\";"
+    },
+    {
+      "id": "issueServerApi_post",
+      "kind": "sub-workflow",
+      "subWorkflow": "wdef_1aacb2b61ec18fc1",
+      "label": "issueServerApi.post",
+      "variable": "rpc",
+      "props": {
+        "arg0": "/mcp",
+        "arg1": {
+          "$ts": "{\n  jsonrpc: \"2.0\",\n  id: 1,\n  method: \"tools/call\",\n  params: { name: \"issues.lookup\", arguments: { issueKey } },\n}"
+        }
+      }
+    },
+    {
+      "id": "code_2",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "if (rpc?.jsonrpc !== \"2.0\" || rpc.id !== 1 || rpc.error !== undefined) throw \"mcp_call_failed\";\nconst content = rpc.result?.content;\nif (!Array.isArray(content)) throw \"mcp_result_content_missing\";\nif (content.length !== 1 || content[0]?.type !== \"text\" || typeof content[0].text !== \"string\") throw \"mcp_result_content_invalid\";"
+    },
+    {
+      "id": "return",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "return { issueKey, summary: content[0].text };"
+    }
+  ],
+  "edges": [
+    {
+      "from": "code",
+      "to": "issueServerApi_post"
+    },
+    {
+      "from": "issueServerApi_post",
+      "to": "code_2"
+    },
+    {
+      "from": "code_2",
+      "to": "return"
+    }
+  ],
+  "runInputSchema": {
+    "type": "object",
+    "properties": {
+      "issueKey": {
+        "type": "string",
+        "description": "the key of the issue, like DEMO-17"
+      }
+    }
+  },
+  "description": "Returns the summary of one issue, for example `DEMO-17`."
+}

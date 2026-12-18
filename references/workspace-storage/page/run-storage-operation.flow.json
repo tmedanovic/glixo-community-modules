@@ -1,0 +1,187 @@
+{
+  "name": "Run storage operation",
+  "executionProfile": "job",
+  "trigger": {
+    "kind": "manual"
+  },
+  "nodes": [
+    {
+      "id": "code",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "const keyPattern = /^[a-z0-9][a-z0-9._-]{0,63}$/;\nconst next: Record<string, string> = { ...(store ?? {}) };\nconst checked = (k: unknown): string => {\n  if (typeof k !== \"string\" || !keyPattern.test(k)) throw \"storage_key_invalid\";\n  return k;\n};"
+    },
+    {
+      "id": "if",
+      "kind": "condition",
+      "condition": {
+        "op": "custom",
+        "code": "operation === \"get\""
+      }
+    },
+    {
+      "id": "code_2",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "const k = checked(key);"
+    },
+    {
+      "id": "return",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "return { result: { operation, key: k, value: k in next ? next[k] : null }, store: next };"
+    },
+    {
+      "id": "if_2",
+      "kind": "condition",
+      "condition": {
+        "op": "custom",
+        "code": "operation === \"set\""
+      }
+    },
+    {
+      "id": "code_3",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "const k = checked(key);\nif (typeof value !== \"string\") throw \"value_string_required\";\nif (value.length > 4096) throw \"value_too_large\";\nnext[k] = value;"
+    },
+    {
+      "id": "return_2",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "return { result: { operation, key: k, stored: true }, store: next };"
+    },
+    {
+      "id": "if_3",
+      "kind": "condition",
+      "condition": {
+        "op": "custom",
+        "code": "operation === \"list\""
+      }
+    },
+    {
+      "id": "code_4",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "const wanted = prefix ?? \"\";\nif (wanted !== \"\" && !keyPattern.test(wanted)) throw \"key_prefix_invalid\";\nconst keys = Object.keys(next).filter((k) => k.startsWith(wanted)).sort().slice(0, 100);"
+    },
+    {
+      "id": "return_3",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "return { result: { operation, prefix: wanted, keys }, store: next };"
+    },
+    {
+      "id": "if_4",
+      "kind": "condition",
+      "condition": {
+        "op": "custom",
+        "code": "operation === \"delete\""
+      }
+    },
+    {
+      "id": "code_5",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "const k = checked(key);\nconst deleted = k in next;\ndelete next[k];"
+    },
+    {
+      "id": "return_4",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "return { result: { operation, key: k, deleted }, store: next };"
+    },
+    {
+      "id": "code_6",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "throw \"storage_operation_invalid\";"
+    }
+  ],
+  "edges": [
+    {
+      "from": "code_2",
+      "to": "return"
+    },
+    {
+      "from": "if",
+      "to": "code_2",
+      "port": "true"
+    },
+    {
+      "from": "code",
+      "to": "if"
+    },
+    {
+      "from": "code_3",
+      "to": "return_2"
+    },
+    {
+      "from": "if_2",
+      "to": "code_3",
+      "port": "true"
+    },
+    {
+      "from": "if",
+      "to": "if_2",
+      "port": "false"
+    },
+    {
+      "from": "code_4",
+      "to": "return_3"
+    },
+    {
+      "from": "if_3",
+      "to": "code_4",
+      "port": "true"
+    },
+    {
+      "from": "if_2",
+      "to": "if_3",
+      "port": "false"
+    },
+    {
+      "from": "code_5",
+      "to": "return_4"
+    },
+    {
+      "from": "if_4",
+      "to": "code_5",
+      "port": "true"
+    },
+    {
+      "from": "if_3",
+      "to": "if_4",
+      "port": "false"
+    },
+    {
+      "from": "if_4",
+      "to": "code_6",
+      "port": "false"
+    }
+  ],
+  "runInputSchema": {
+    "type": "object",
+    "properties": {
+      "store": {
+        "description": "the keys and values kept so far"
+      },
+      "operation": {
+        "description": "what to do"
+      },
+      "key": {
+        "type": "string",
+        "description": "the key to get, set or delete"
+      },
+      "value": {
+        "type": "string",
+        "description": "the value to set"
+      },
+      "prefix": {
+        "type": "string",
+        "description": "for list: only keys that start with it"
+      }
+    }
+  },
+  "description": "Gets, sets, lists or deletes one key of the store. A key is 1 to 64 letters (lower case), digits, dots, dashes or underscores, and starts with a letter or digit; a key like `../outside` is refused. A value is at most 4096 characters. Start with an empty store, `{}`."
+}

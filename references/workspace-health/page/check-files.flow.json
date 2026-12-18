@@ -1,0 +1,40 @@
+{
+  "name": "Check files",
+  "executionProfile": "job",
+  "trigger": {
+    "kind": "manual"
+  },
+  "nodes": [
+    {
+      "id": "code",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "if (!Number.isInteger(maxFiles) || maxFiles < 1 || maxFiles > 100) throw \"max_files_out_of_range\";\nconst all = Array.isArray(files) ? files : [];\nconst items = all.slice(0, maxFiles).map((item: any) => ({ path: String(item.path), bytes: Number(item.bytes) }));\nfor (const item of items) {\n  const bad = item.path.length === 0 || item.path.startsWith(\"/\") || item.path.includes(\"\\\\\") || item.path.includes(\":\")\n    || item.path.split(\"/\").some((part: string) => part === \"..\" || part === \".\" || part.length === 0)\n    || !Number.isSafeInteger(item.bytes) || item.bytes < 0;\n  if (bad) throw \"workspace_search_item_invalid\";\n}\nitems.sort((a: any, b: any) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));\nconst counts: Record<string, number> = {};\nfor (const item of items) {\n  const name = item.path.slice(item.path.lastIndexOf(\"/\") + 1);\n  const dot = name.lastIndexOf(\".\");\n  const extension = dot <= 0 ? \"[none]\" : name.slice(dot).toLowerCase();\n  counts[extension] = (counts[extension] ?? 0) + 1;\n}\nconst extensions: Record<string, number> = {};\nfor (const key of Object.keys(counts).sort()) extensions[key] = counts[key];\nconst largestFiles = [...items].sort((a: any, b: any) => b.bytes - a.bytes || (a.path < b.path ? -1 : 1)).slice(0, 10);\nlet sampledBytes = 0;\nfor (const item of items) sampledBytes += item.bytes;"
+    },
+    {
+      "id": "return",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "return { sampledFiles: items.length, sampledBytes, truncated: all.length > maxFiles, extensions, largestFiles };"
+    }
+  ],
+  "edges": [
+    {
+      "from": "code",
+      "to": "return"
+    }
+  ],
+  "runInputSchema": {
+    "type": "object",
+    "properties": {
+      "files": {
+        "description": "a list of items with a relative path and a size in bytes"
+      },
+      "maxFiles": {
+        "type": "number",
+        "description": "how many files to look at, from 1 to 100"
+      }
+    }
+  },
+  "description": "Summarises up to a limit of files from a list of paths and sizes. When the list is longer than the limit only the first files are counted and the answer says it is a sample (`truncated`), never a total. Example list: `[{\"path\":\"src/main.cs\",\"bytes\":240},{\"path\":\"README.md\",\"bytes\":80},{\"path\":\"notes\",\"bytes\":5}]`."
+}

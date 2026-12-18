@@ -1,0 +1,48 @@
+{
+  "name": "Search documents",
+  "executionProfile": "job",
+  "trigger": {
+    "kind": "manual"
+  },
+  "nodes": [
+    {
+      "id": "code",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "if (typeof query !== \"string\" || query.trim().length === 0 || query.length > 128) throw \"query_invalid\";\nif (!Number.isInteger(limit) || limit < 1 || limit > 20) throw \"result_limit_invalid\";\nif (!Number.isInteger(excerptBytes) || excerptBytes < 1 || excerptBytes > 96) throw \"excerpt_limit_invalid\";\nconst size = (s: string): number => unescape(encodeURIComponent(s)).length;\nconst all: any[] = Array.isArray(documents) ? documents : [];\nconst matches = all\n  .filter((d: any) => String(d.path).toLowerCase().includes(query.toLowerCase()))\n  .sort((a: any, b: any) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));\nconst items = matches.slice(0, limit).map((d: any) => {\n  const bytes = size(String(d.text));\n  if (bytes > 4096) return { path: d.path, bytes, excerpt: null, excerptTruncated: true };\n  let excerpt = \"\";\n  let used = 0;\n  for (const ch of String(d.text)) {\n    const width = size(ch);\n    if (used + width > excerptBytes) break;\n    excerpt += ch;\n    used += width;\n  }\n  return { path: d.path, bytes, excerpt, excerptTruncated: bytes > excerptBytes };\n});"
+    },
+    {
+      "id": "return",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "return { items, truncated: matches.length > limit };"
+    }
+  ],
+  "edges": [
+    {
+      "from": "code",
+      "to": "return"
+    }
+  ],
+  "runInputSchema": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "the part of a path to look for"
+      },
+      "documents": {
+        "description": "a list of items with a relative path and their text"
+      },
+      "limit": {
+        "type": "number",
+        "description": "how many documents at most, from 1 to 20"
+      },
+      "excerptBytes": {
+        "type": "number",
+        "description": "the longest excerpt, from 1 to 96"
+      }
+    }
+  },
+  "description": "Finds the documents whose path holds the query (capital letters do not matter), sorted by path, at most the limit. A document of more than 4096 bytes gets no excerpt; the others get their first bytes, never cut inside a character. Example documents: `[{\"path\":\"docs/guide.md\",\"text\":\"# Guide\"},{\"path\":\"docs/api.md\",\"text\":\"# API\"}]`."
+}

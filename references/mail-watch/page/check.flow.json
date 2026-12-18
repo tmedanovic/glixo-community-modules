@@ -1,0 +1,64 @@
+{
+  "name": "Check",
+  "executionProfile": "job",
+  "trigger": {
+    "kind": "manual"
+  },
+  "nodes": [
+    {
+      "id": "mailApi_get",
+      "kind": "sub-workflow",
+      "subWorkflow": "wdef_bc2d34beb4b5b9f8",
+      "label": "mailApi.get",
+      "props": {
+        "arg0": "/health"
+      }
+    },
+    {
+      "id": "code",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "const { status } = $mailApi_get;"
+    },
+    {
+      "id": "if",
+      "kind": "condition",
+      "condition": {
+        "op": "custom",
+        "code": "status !== \"ok\""
+      }
+    },
+    {
+      "id": "return",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "return bad(\"The mail service says \" + status);"
+    },
+    {
+      "id": "return_2",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "return good(\"The mail service answers\");"
+    }
+  ],
+  "edges": [
+    {
+      "from": "mailApi_get",
+      "to": "code"
+    },
+    {
+      "from": "if",
+      "to": "return",
+      "port": "true"
+    },
+    {
+      "from": "code",
+      "to": "if"
+    },
+    {
+      "from": "if",
+      "to": "return_2",
+      "port": "false"
+    }
+  ]
+}
