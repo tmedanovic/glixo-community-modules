@@ -1,0 +1,12 @@
+[
+ {"name":"set sample-1","args":{"store":{},"operation":"set","key":"sample-1","value":"green"},"expect":{"result":{"operation":"set","key":"sample-1","stored":true},"store":{"sample-1":"green"}}},
+ {"name":"get sample-1","args":{"store":{"sample-1":"green"},"operation":"get","key":"sample-1"},"expect":{"result":{"operation":"get","key":"sample-1","value":"green"},"store":{"sample-1":"green"}}},
+ {"name":"list all","args":{"store":{"sample-1":"green"},"operation":"list","prefix":""},"expect":{"result":{"operation":"list","prefix":"","keys":["sample-1"]},"store":{"sample-1":"green"}}},
+ {"name":"delete sample-1","args":{"store":{"sample-1":"green"},"operation":"delete","key":"sample-1"},"expect":{"result":{"operation":"delete","key":"sample-1","deleted":true},"store":{}}},
+ {"name":"get after delete","args":{"store":{},"operation":"get","key":"sample-1"},"expect":{"result":{"operation":"get","key":"sample-1","value":null},"store":{}}},
+ {"name":"bad key ../outside","args":{"store":{},"operation":"get","key":"../outside"},"throws":"storage_key_invalid"},
+ {"name":"bad key nested/key","args":{"store":{},"operation":"set","key":"nested/key","value":"x"},"throws":"storage_key_invalid"},
+ {"name":"bad key empty","args":{"store":{},"operation":"delete","key":""},"throws":"storage_key_invalid"},
+ {"name":"bad key ..","args":{"store":{},"operation":"get","key":".."},"throws":"storage_key_invalid"},
+ {"name":"unknown operation","args":{"store":{},"operation":"rename"},"throws":"storage_operation_invalid"}
+]

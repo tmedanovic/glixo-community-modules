@@ -1,0 +1,141 @@
+{
+  "name": "Count a completion",
+  "executionProfile": "job",
+  "trigger": {
+    "kind": "manual"
+  },
+  "nodes": [
+    {
+      "id": "code",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  let { actualUsage, latencyMilliseconds, userMessageCount, assistantMessageCount, toolCallCount, toolResultCount, attachmentCount, estimatedInputCharacters, estimatedOutputCharacters }: { actualUsage: any; latencyMilliseconds: number; userMessageCount: number; assistantMessageCount: number; toolCallCount: number; toolResultCount: number; attachmentCount: number; estimatedInputCharacters: number; estimatedOutputCharacters: number } = context.trigger as any;\n  actualUsage = JSON.parse(JSON.stringify(actualUsage));\n  latencyMilliseconds = JSON.parse(JSON.stringify(latencyMilliseconds));\n  userMessageCount = JSON.parse(JSON.stringify(userMessageCount));\n  assistantMessageCount = JSON.parse(JSON.stringify(assistantMessageCount));\n  toolCallCount = JSON.parse(JSON.stringify(toolCallCount));\n  toolResultCount = JSON.parse(JSON.stringify(toolResultCount));\n  attachmentCount = JSON.parse(JSON.stringify(attachmentCount));\n  estimatedInputCharacters = JSON.parse(JSON.stringify(estimatedInputCharacters));\n  estimatedOutputCharacters = JSON.parse(JSON.stringify(estimatedOutputCharacters));\n  const whole = (value: unknown): number => (typeof value === \"number\" && Number.isSafeInteger(value) && value >= 0 ? value : 0);\n  const usage = actualUsage !== null && typeof actualUsage === \"object\" && !Array.isArray(actualUsage) ? (actualUsage as Record<string, unknown>) : undefined;\n  const reported = (key: string): number | null => (usage !== undefined && typeof usage[key] === \"number\" && Number.isSafeInteger(usage[key]) && (usage[key] as number) >= 0 ? (usage[key] as number) : null);\n  const actualUsageAvailable = usage !== undefined;\n  const textStatisticsAreEstimates = true;\n  actualUsage = usage === undefined ? null : {\n    inputTokens: reported(\"inputTokens\"),\n    outputTokens: reported(\"outputTokens\"),\n    cachedTokens: reported(\"cachedTokens\"),\n    reasoningTokens: reported(\"reasoningTokens\"),\n    totalTokens: reported(\"totalTokens\"),\n  };\n  latencyMilliseconds = whole(latencyMilliseconds);\n  userMessageCount = whole(userMessageCount);\n  assistantMessageCount = whole(assistantMessageCount);\n  toolCallCount = whole(toolCallCount);\n  toolResultCount = whole(toolResultCount);\n  attachmentCount = whole(attachmentCount);\n  estimatedInputCharacters = whole(estimatedInputCharacters);\n  estimatedOutputCharacters = whole(estimatedOutputCharacters);\n  return { latencyMilliseconds, userMessageCount, assistantMessageCount, toolCallCount, toolResultCount, attachmentCount, actualUsageAvailable, actualUsage, estimatedInputCharacters, estimatedOutputCharacters, textStatisticsAreEstimates };\n}",
+      "input": "input",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "latencyMilliseconds": {},
+          "userMessageCount": {},
+          "assistantMessageCount": {},
+          "toolCallCount": {},
+          "toolResultCount": {},
+          "attachmentCount": {},
+          "actualUsageAvailable": {},
+          "actualUsage": {},
+          "estimatedInputCharacters": {},
+          "estimatedOutputCharacters": {},
+          "textStatisticsAreEstimates": {}
+        },
+        "required": [
+          "latencyMilliseconds",
+          "userMessageCount",
+          "assistantMessageCount",
+          "toolCallCount",
+          "toolResultCount",
+          "attachmentCount",
+          "actualUsageAvailable",
+          "actualUsage",
+          "estimatedInputCharacters",
+          "estimatedOutputCharacters",
+          "textStatisticsAreEstimates"
+        ]
+      }
+    },
+    {
+      "id": "return",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  let { latencyMilliseconds, userMessageCount, assistantMessageCount, toolCallCount, toolResultCount, attachmentCount, actualUsageAvailable, actualUsage, estimatedInputCharacters, estimatedOutputCharacters, textStatisticsAreEstimates } = context.input as any;\n  return {\n    latencyMilliseconds,\n    userMessageCount,\n    assistantMessageCount,\n    toolCallCount,\n    toolResultCount,\n    attachmentCount,\n    actualUsageAvailable,\n    actualUsage,\n    estimatedInputCharacters,\n    estimatedOutputCharacters,\n    textStatisticsAreEstimates,\n  };\n}",
+      "input": "input",
+      "inputBindings": {
+        "latencyMilliseconds": "$.nodes.code.output.latencyMilliseconds",
+        "userMessageCount": "$.nodes.code.output.userMessageCount",
+        "assistantMessageCount": "$.nodes.code.output.assistantMessageCount",
+        "toolCallCount": "$.nodes.code.output.toolCallCount",
+        "toolResultCount": "$.nodes.code.output.toolResultCount",
+        "attachmentCount": "$.nodes.code.output.attachmentCount",
+        "actualUsageAvailable": "$.nodes.code.output.actualUsageAvailable",
+        "actualUsage": "$.nodes.code.output.actualUsage",
+        "estimatedInputCharacters": "$.nodes.code.output.estimatedInputCharacters",
+        "estimatedOutputCharacters": "$.nodes.code.output.estimatedOutputCharacters",
+        "textStatisticsAreEstimates": "$.nodes.code.output.textStatisticsAreEstimates"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "latencyMilliseconds": {},
+          "userMessageCount": {},
+          "assistantMessageCount": {},
+          "toolCallCount": {},
+          "toolResultCount": {},
+          "attachmentCount": {},
+          "actualUsageAvailable": {},
+          "actualUsage": {},
+          "estimatedInputCharacters": {},
+          "estimatedOutputCharacters": {},
+          "textStatisticsAreEstimates": {}
+        },
+        "required": [
+          "latencyMilliseconds",
+          "userMessageCount",
+          "assistantMessageCount",
+          "toolCallCount",
+          "toolResultCount",
+          "attachmentCount",
+          "actualUsageAvailable",
+          "actualUsage",
+          "estimatedInputCharacters",
+          "estimatedOutputCharacters",
+          "textStatisticsAreEstimates"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "code",
+      "to": "return"
+    }
+  ],
+  "runInputSchema": {
+    "type": "object",
+    "properties": {
+      "latencyMilliseconds": {
+        "type": "number",
+        "description": "how long the answer took"
+      },
+      "userMessageCount": {
+        "type": "number",
+        "description": "the user messages sent"
+      },
+      "assistantMessageCount": {
+        "type": "number",
+        "description": "the assistant messages sent"
+      },
+      "toolCallCount": {
+        "type": "number",
+        "description": "the tool calls in the exchange"
+      },
+      "toolResultCount": {
+        "type": "number",
+        "description": "the tool results in the exchange"
+      },
+      "attachmentCount": {
+        "type": "number",
+        "description": "the attachments sent"
+      },
+      "actualUsage": {
+        "description": "the token counts the provider reported, or nothing when it reported none"
+      },
+      "estimatedInputCharacters": {
+        "type": "number",
+        "description": "the estimated size of what was sent"
+      },
+      "estimatedOutputCharacters": {
+        "type": "number",
+        "description": "the estimated size of the answer"
+      }
+    }
+  },
+  "description": "Counts one finished model answer: how long it took, how many messages went in, and what the provider says it used. The provider's own token counts are kept apart from the character sizes, which are estimates."
+}

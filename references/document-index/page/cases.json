@@ -1,0 +1,6 @@
+[
+ {"name":"path substring, sorted (golden path-substring)","args":{"query":"DOCS/","limit":3,"excerptBytes":96,"documents":[{"path":"docs/guide.md","text":"# Guide\nUse the host-scoped workspace handle."},{"path":"src/main.cs","text":"x"},{"path":"docs/api.md","text":"# API\nQueries return bounded, sorted results."}]},"expect":{"items":[{"path":"docs/api.md","bytes":45,"excerpt":"# API\nQueries return bounded, sorted results.","excerptTruncated":false},{"path":"docs/guide.md","bytes":45,"excerpt":"# Guide\nUse the host-scoped workspace handle.","excerptTruncated":false}],"truncated":false}},
+ {"name":"limit cuts, excerpt cut at a character","args":{"query":"a","limit":1,"excerptBytes":4,"documents":[{"path":"a.txt","text":"héllo"},{"path":"b/a.txt","text":"zz"}]},"expect":{"items":[{"path":"a.txt","bytes":6,"excerpt":"hél","excerptTruncated":true}],"truncated":true}},
+ {"name":"empty query","args":{"query":"  ","limit":1,"excerptBytes":1,"documents":[]},"throws":"query_invalid"},
+ {"name":"limit out of range","args":{"query":"a","limit":21,"excerptBytes":1,"documents":[]},"throws":"result_limit_invalid"}
+]

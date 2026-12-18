@@ -1,0 +1,150 @@
+{
+  "name": "Ask a local model",
+  "executionProfile": "job",
+  "trigger": {
+    "kind": "manual"
+  },
+  "nodes": [
+    {
+      "id": "code",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  let { model, contextWindowTokens, maximumAnswerTokens }: { model: string; contextWindowTokens: number; maximumAnswerTokens: number } = context.trigger as any;\n  if (typeof model !== \"string\" || model.trim().length === 0) throw \"model_required\";\n  if (!Number.isSafeInteger(contextWindowTokens) || contextWindowTokens < 1 || contextWindowTokens > 32768) throw \"context_window_tokens_must_be_between_1_and_32768\";\n  const options: Record<string, number> = { num_ctx: contextWindowTokens };\n  if (Number.isSafeInteger(maximumAnswerTokens) && maximumAnswerTokens > 0) options.num_predict = maximumAnswerTokens;\n  return { options };\n}",
+      "input": "input",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "options": {}
+        },
+        "required": [
+          "options"
+        ]
+      }
+    },
+    {
+      "id": "localModelServerApi_post_request",
+      "kind": "custom-code",
+      "label": "Request body",
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  let { options } = context.input as any;\n  let { model, question }: { model: string; question: string } = context.trigger as any;\n  return {\n    model,\n    messages: [{ role: \"user\", content: question }],\n    stream: false,\n    options,\n  };\n}",
+      "codeLanguage": "typescript",
+      "input": "input",
+      "inputBindings": {
+        "options": "$.nodes.code.output.options"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "options": {}
+        },
+        "required": [
+          "options"
+        ]
+      }
+    },
+    {
+      "id": "localModelServerApi_post",
+      "kind": "http-request",
+      "method": "POST",
+      "url": "https://ollama.example.test/api/chat",
+      "responseMode": "json",
+      "variable": "reply",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "inputBindings": {
+        "body": "$.nodes.localModelServerApi_post_request.output"
+      },
+      "contentType": "application/json"
+    },
+    {
+      "id": "code_2",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  let { reply } = context.input as any;\n  if (typeof reply?.message?.content !== \"string\") throw \"ollama_reply_invalid\";\n  const toolCalls = Array.isArray(reply.message.tool_calls) && reply.message.tool_calls.length > 0;\n  const reason = reply.done_reason;\n  const finish = toolCalls || reason === \"tool\" || reason === \"tool_calls\" ? \"tool\" : reason === \"length\" ? \"length\" : reason === \"stop\" || !reason ? \"stop\" : \"unknown\";\n  return { finish };\n}",
+      "input": "input",
+      "inputBindings": {
+        "reply": "$.nodes.localModelServerApi_post.output.body"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reply": {}
+        },
+        "required": [
+          "reply"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "finish": {}
+        },
+        "required": [
+          "finish"
+        ]
+      }
+    },
+    {
+      "id": "return",
+      "kind": "custom-code",
+      "codeLanguage": "typescript",
+      "code": "export function transform(context: WorkflowContext): JsonValue {\n  let { reply, finish } = context.input as any;\n  return {\n    answer: reply.message.content,\n    finish,\n    inputTokens: Number.isSafeInteger(reply.prompt_eval_count) ? reply.prompt_eval_count : 0,\n    outputTokens: Number.isSafeInteger(reply.eval_count) ? reply.eval_count : 0,\n  };\n}",
+      "input": "input",
+      "inputBindings": {
+        "reply": "$.nodes.localModelServerApi_post.output.body",
+        "finish": "$.nodes.code_2.output.finish"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reply": {},
+          "finish": {}
+        },
+        "required": [
+          "reply",
+          "finish"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "code",
+      "to": "localModelServerApi_post_request"
+    },
+    {
+      "from": "localModelServerApi_post",
+      "to": "code_2"
+    },
+    {
+      "from": "code_2",
+      "to": "return"
+    },
+    {
+      "from": "localModelServerApi_post_request",
+      "to": "localModelServerApi_post"
+    }
+  ],
+  "runInputSchema": {
+    "type": "object",
+    "properties": {
+      "model": {
+        "type": "string",
+        "description": "the name of the model, like llama3.2"
+      },
+      "question": {
+        "type": "string",
+        "description": "what to ask"
+      },
+      "contextWindowTokens": {
+        "type": "number",
+        "description": "the context window to ask for, from 1 to 32768"
+      },
+      "maximumAnswerTokens": {
+        "type": "number",
+        "description": "the longest answer to ask for, or 0 for no limit"
+      }
+    }
+  },
+  "description": "Sends one question to one model and returns its answer. The context window is always sent, so the server's own default cannot silently choose a larger one. A model that answers with a tool call finishes with `tool`."
+}

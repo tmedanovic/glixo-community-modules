@@ -1,0 +1,23 @@
+[
+  { "fn": "Count a message", "name": "user message with one attachment (golden committed)",
+    "args": { "role": "user", "toolCallCount": 0, "toolResultCount": 0, "attachmentCount": 1 },
+    "expect": { "messageCount": 1, "userMessageCount": 1, "assistantMessageCount": 0, "toolCallCount": 0, "toolResultCount": 0, "attachmentCount": 1 } },
+  { "fn": "Count a message", "name": "assistant message with a tool call",
+    "args": { "role": "assistant", "toolCallCount": 2, "toolResultCount": 0, "attachmentCount": 0 },
+    "expect": { "messageCount": 1, "userMessageCount": 0, "assistantMessageCount": 1, "toolCallCount": 2, "toolResultCount": 0, "attachmentCount": 0 } },
+  { "fn": "Count a message", "name": "other role and unusable counts read as 0",
+    "args": { "role": "tool", "toolCallCount": -1, "toolResultCount": 1.5, "attachmentCount": "3" },
+    "expect": { "messageCount": 1, "userMessageCount": 0, "assistantMessageCount": 0, "toolCallCount": 0, "toolResultCount": 0, "attachmentCount": 0 } },
+  { "fn": "Count a completion", "name": "provider usage and estimates (golden completed)",
+    "args": { "latencyMilliseconds": 123, "userMessageCount": 2, "assistantMessageCount": 1, "toolCallCount": 1, "toolResultCount": 1, "attachmentCount": 0,
+      "actualUsage": { "inputTokens": 31, "outputTokens": 12, "totalTokens": 43 }, "estimatedInputCharacters": 250, "estimatedOutputCharacters": 82 },
+    "expect": { "latencyMilliseconds": 123, "userMessageCount": 2, "assistantMessageCount": 1, "toolCallCount": 1, "toolResultCount": 1, "attachmentCount": 0,
+      "actualUsageAvailable": true,
+      "actualUsage": { "inputTokens": 31, "outputTokens": 12, "cachedTokens": null, "reasoningTokens": null, "totalTokens": 43 },
+      "estimatedInputCharacters": 250, "estimatedOutputCharacters": 82, "textStatisticsAreEstimates": true } },
+  { "fn": "Count a completion", "name": "no provider usage",
+    "args": { "latencyMilliseconds": 5, "userMessageCount": 1, "assistantMessageCount": 1, "toolCallCount": 0, "toolResultCount": 0, "attachmentCount": 0,
+      "actualUsage": null, "estimatedInputCharacters": 10, "estimatedOutputCharacters": 20 },
+    "expect": { "latencyMilliseconds": 5, "userMessageCount": 1, "assistantMessageCount": 1, "toolCallCount": 0, "toolResultCount": 0, "attachmentCount": 0,
+      "actualUsageAvailable": false, "actualUsage": null, "estimatedInputCharacters": 10, "estimatedOutputCharacters": 20, "textStatisticsAreEstimates": true } }
+]

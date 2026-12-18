@@ -1,0 +1,8 @@
+[
+ {"name":"DEMO-17 (golden stateless-streamable-http)","args":{"issueKey":"DEMO-17"},"mock":{"issueServerApi":{"jsonrpc":"2.0","id":1,"result":{"content":[{"type":"text","text":"bounded issue metadata"}]}}},"expect":{"issueKey":"DEMO-17","summary":"bounded issue metadata"},"expectCall":{"path":"/mcp","body":{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"issues.lookup","arguments":{"issueKey":"DEMO-17"}}}}},
+ {"name":"bad key","args":{"issueKey":"demo-17"},"mock":{"issueServerApi":{}},"throws":"issue_key_invalid"},
+ {"name":"key with zero number","args":{"issueKey":"DEMO-0"},"mock":{"issueServerApi":{}},"throws":"issue_key_invalid"},
+ {"name":"server error","args":{"issueKey":"DEMO-1"},"mock":{"issueServerApi":{"jsonrpc":"2.0","id":1,"error":{"code":-1}}},"throws":"mcp_call_failed"},
+ {"name":"two content parts","args":{"issueKey":"DEMO-1"},"mock":{"issueServerApi":{"jsonrpc":"2.0","id":1,"result":{"content":[{"type":"text","text":"a"},{"type":"text","text":"b"}]}}},"throws":"mcp_result_content_invalid"},
+ {"name":"no content","args":{"issueKey":"DEMO-1"},"mock":{"issueServerApi":{"jsonrpc":"2.0","id":1,"result":{}}},"throws":"mcp_result_content_missing"}
+]

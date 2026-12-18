@@ -1,0 +1,4 @@
+[
+ {"fn":"Check","name":"service answers ok","args":{},"mock":{"mailApi":{"status":"ok"}},"expect":{"good":true,"message":"The mail service answers"}},
+ {"fn":"Check","name":"service says degraded","args":{},"mock":{"mailApi":{"status":"degraded"}},"expect":{"good":false,"message":"The mail service says degraded"}}
+]

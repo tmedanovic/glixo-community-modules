@@ -1,0 +1,6 @@
+[
+ {"name":"truncated sample (golden partial-sample)","args":{"files":[{"path":"src/main.cs","bytes":240},{"path":"README.md","bytes":80},{"path":"notes","bytes":5}],"maxFiles":2},"expect":{"sampledFiles":2,"sampledBytes":320,"truncated":true,"extensions":{".cs":1,".md":1},"largestFiles":[{"path":"src/main.cs","bytes":240},{"path":"README.md","bytes":80}]}},
+ {"name":"whole list, no extension","args":{"files":[{"path":"a/b.TXT","bytes":3},{"path":"Makefile","bytes":7}],"maxFiles":100},"expect":{"sampledFiles":2,"sampledBytes":10,"truncated":false,"extensions":{".txt":1,"[none]":1},"largestFiles":[{"path":"Makefile","bytes":7},{"path":"a/b.TXT","bytes":3}]}},
+ {"name":"limit out of range","args":{"files":[],"maxFiles":101},"throws":"max_files_out_of_range"},
+ {"name":"path that climbs","args":{"files":[{"path":"../x","bytes":1}],"maxFiles":5},"throws":"workspace_search_item_invalid"}
+]
