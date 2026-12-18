@@ -1,8 +1,7 @@
 # Ask a local model *extension*
 
-Lists the models of a local Ollama server and asks one of them a question. It is the page form of the public reference
-`ollama-provider`, as two tools that a Flow and your agent can call. The server is a made-up one,
-`ollama.example.test`: no real server is involved.
+Lists the models of a local Ollama server and asks one of them a question. The server is an example service,
+ollama.example.test.
 
 - Package: me.ollama-local-model
 - Version: 1.0.0

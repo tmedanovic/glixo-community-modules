@@ -1,8 +1,7 @@
 # Issue lookup over MCP *extension*
 
-Looks up the summary of one issue by its key, by asking a tool server over the Model Context Protocol (MCP). It is the
-page form of the public reference `issue-lookup-mcp`. The tracker is a made-up service, `issues.example.test`: no real
-tracker is involved.
+Looks up the summary of one issue by its key, by asking a tool server over the Model Context Protocol (MCP). The
+tracker is an example service, issues.example.test.
 
 - Package: me.issue-lookup-mcp
 - Version: 1.0.0

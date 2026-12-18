@@ -1,9 +1,7 @@
 # Workspace health *extension*
 
-Summarises a bounded list of files: how many, how big, which kinds, and the largest ten. It is the page form of the
-public reference `workspace-health`. The reference asks the host for the files of the selected workspace; a page has no
-such call, so this twin takes the file list as a parameter. Use it with the made-up list in its description, or with
-any list of paths and sizes.
+Summarises a list of files: how many, how big, which kinds, and the largest ten. You pass in the list, each a path
+with its size.
 
 - Package: me.workspace-health
 - Version: 1.0.0

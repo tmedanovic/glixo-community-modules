@@ -1,7 +1,7 @@
 # Workflow text stats *extension*
 
-Counts the words and characters of a text. It is the page form of the public reference `workflow-text-stats`: the same
-counting rules, written as a tool a Flow and your agent can call. It uses no service and asks for no permission.
+Counts the words and characters of a text, as a tool a Flow and your agent can call. It uses no service and asks for
+no permission.
 
 - Package: me.workflow-text-stats
 - Version: 1.0.0

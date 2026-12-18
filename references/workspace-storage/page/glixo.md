@@ -1,9 +1,7 @@
 # Workspace storage *extension*
 
-Reads and writes small values by key, inside one fixed namespace. It is the page form of the public reference
-`workspace-storage`. The reference keeps the values in the extension's own storage; a page's function has no storage
-call of its own, so this twin keeps the values in a store you pass in and get back (an in-memory store). Pass the store
-from the last answer into the next call to carry values from one call to the next.
+Reads and writes small values by key, inside one fixed namespace. You pass in the store and get it back, so values
+carry from one call to the next.
 
 - Package: me.workspace-storage
 - Version: 1.0.0

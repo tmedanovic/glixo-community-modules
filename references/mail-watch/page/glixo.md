@@ -1,9 +1,7 @@
 # Mail watch *extension*
 
-Watches an inbox for new messages and keeps who sent each one and when it arrived, never the text. It is the page form
-of the public reference `mail-watch`. The reference reads a delta feed and publishes a `mail.received` event; the page
-form of that is a source: Glixo asks for what changed since the last read and keeps each new message as a record. The
-mail service is made up, `mail.example.test`: no real mail account is involved.
+Watches an inbox for new messages and keeps who sent each one and when it arrived, never the text. The mail service
+is an example service, mail.example.test.
 
 - Package: me.mail-watch
 - Version: 1.0.0

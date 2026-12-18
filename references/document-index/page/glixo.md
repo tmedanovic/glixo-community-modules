@@ -1,8 +1,7 @@
 # Document index *extension*
 
-Finds documents by a part of their path and shows a short excerpt of each. It is the page form of the public reference
-`document-index`. The reference asks the host to search the selected workspace; a page has no such call, so this twin
-searches a list of documents you pass in (paths with their text), which stands for the made-up file tree of the demo.
+Finds documents by a part of their path and shows a short excerpt of each. It searches the list of documents you pass
+in, each a path with its text.
 
 - Package: me.document-index
 - Version: 1.0.0

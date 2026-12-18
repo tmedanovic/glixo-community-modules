@@ -1,8 +1,7 @@
 # Conversation insights *extension*
 
-Counts what a chat holds, without reading a word of it: how many messages, tool calls and attachments, and how long the
-model took. It is the page form of the public reference `conversation-insights`: the same counting rules, written as two
-tools that a Flow and your agent can call. It uses no service and asks for no permission.
+Counts what a chat holds without reading a word of it: how many messages, tool calls and attachments, and how long
+the model took. It uses no service and asks for no permission.
 
 - Package: me.conversation-insights
 - Version: 1.0.0
