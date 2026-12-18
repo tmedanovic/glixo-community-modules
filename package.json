@@ -6,9 +6,6 @@
     "verify": "node scripts/verify-references.mjs",
     "test": "node scripts/run-page-cases.mjs && node scripts/test-modules.mjs",
     "test:pages": "node scripts/run-page-cases.mjs",
-    "test:modules": "node scripts/test-modules.mjs",
-    "verify:sdk-packages": "node scripts/verify-sdk-packages.mjs",
-    "pack:sdk-release": "node scripts/pack-sdk-release.mjs",
-    "test:sdk-package-install": "node --test scripts/sdk-package-install.test.mjs"
+    "test:modules": "node scripts/test-modules.mjs"
   }
 }

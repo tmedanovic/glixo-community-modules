@@ -20,7 +20,7 @@ This checklist is runtime-free. It helps reviewers inspect a package and keep so
 
 ## Runtime and failure behavior
 
-- Build the exact declared C#, Go, Rust, and TypeScript components with pinned compilers and dependencies.
+- Run the TypeScript with pinned Node.js and dependencies, and check the glixo.md page matches it.
 - Run shared contract goldens and the project's meaningful language-level tests.
 - Inspect cancellation, deadlines, size limits, retries, idempotency, concurrency, and error handling.
 - Confirm user data, tool authority, identity, grant state, or approval cannot be forged in guest inputs or outputs.

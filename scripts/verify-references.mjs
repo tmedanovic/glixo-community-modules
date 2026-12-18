@@ -38,8 +38,6 @@ for (const item of index.references ?? []) {
   if (!existsSync(join(root, item.typescriptPath ?? '', 'test'))) errors.push(`${id}: the TypeScript module has no test folder`);
 }
 
-// Kept in place, not in the catalogue: the owner decides what happens to these (glixo.md has no theme type yet).
-const heldBack = new Set(['accessible-theme', 'prompt-redactor']);
 // Nothing else may be in an example folder: one format only.
 const forbiddenFolders = new Set(['csharp', 'go', 'rust', 'wit']);
 const forbiddenFiles = new Set(['glixo.extension.json', 'glixo.project.json', 'glixo.module.json', 'reference.json', 'adapter.cjs']);
@@ -54,11 +52,11 @@ function walk(directory) {
   }
 }
 for (const name of readdirSync(join(root, 'references'))) {
-  if (heldBack.has(name) || !lstatSync(join(root, 'references', name)).isDirectory()) continue;
+  if (!lstatSync(join(root, 'references', name)).isDirectory()) continue;
   walk(join(root, 'references', name));
 }
 for (const name of readdirSync(join(root, 'references'))) {
-  if (name.startsWith('_') || heldBack.has(name) || !lstatSync(join(root, 'references', name)).isDirectory()) continue;
+  if (name.startsWith('_') || !lstatSync(join(root, 'references', name)).isDirectory()) continue;
   if (!seen.has(name)) errors.push(`references/${name} is not in reference-index.json`);
 }
 if (!existsSync(join(root, 'references', '_shared', 'README.md'))) errors.push('references/_shared/README.md is missing');

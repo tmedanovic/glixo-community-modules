@@ -114,13 +114,7 @@
       "flowPath": "references/mail-watch/page/check.flow.json",
       "casesPath": "references/mail-watch/page/cases.json",
       "typescriptPath": "references/mail-watch/typescript",
-      "handlerPath": "references/mail-watch/typescript/src/mail-watch.ts",
-      "sharedPaths": [
-        {
-          "destination": "shared/mail-watch",
-          "sourcePath": "references/_shared/mail-watch"
-        }
-      ]
+      "handlerPath": "references/mail-watch/typescript/src/mail-watch.ts"
     },
     {
       "id": "conversation-insights",
