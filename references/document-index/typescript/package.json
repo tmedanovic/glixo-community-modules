@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "prebuild": "node scripts/prepare-sdk.mjs",
+    "pretest": "node scripts/prepare-sdk.mjs",
     "build": "tsc -p tsconfig.json && esbuild dist/js/guest.js --bundle --format=esm --external:glixo:* --outfile=dist/bundle.js && jco componentize dist/bundle.js --wit wit --world-name contribution --disable all --cwd . --out dist/glixo-extension.component.wasm",
     "test": "npm run build && node --test test/*.test.mjs"
   },

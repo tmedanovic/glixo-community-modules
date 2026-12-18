@@ -53,6 +53,11 @@ npm run verify
 
 Building an example does not install it in Glixo. Using services such as Ollama or Microsoft 365 also requires their own setup.
 
+## Build notes
+
+- TypeScript: after `npm ci --install-links`, `npm run build` and `npm test` first build the SDK `dist` they need (`scripts/prepare-sdk.mjs`), so no manual SDK step is required.
+- Rust: give every crate its own `CARGO_TARGET_DIR`. All references use the library name `glixo_contribution_guest`, so crates that share a target directory overwrite each other's `glixo_contribution_guest.wasm`. Use `cargo test --locked --lib` for accessible-theme and workspace-storage.
+
 ## Make it your own
 
 - The source code is in `references/<example>/<language>/`.

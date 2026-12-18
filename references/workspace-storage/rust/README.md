@@ -4,4 +4,4 @@ This project exposes the `storage` tool and stores only under the declared `work
 
 The tool includes destructive operations and requests invocation confirmation. It is intended for disposable test values, not application secrets or production data. Shared operation expectations are in `shared/goldens/workspace-storage/namespace-isolation.json`.
 
-Build with the `contribution-rust-v1` recipe in the pinned SDK support matrix. Run the scoped-state contract checks with `cargo test`; the repository recipe runner builds and verifies the component. This source has not passed an installed-host acceptance test.
+Build with the `contribution-rust-v1` recipe in the pinned SDK support matrix. Run the scoped-state contract checks with `cargo test --locked --lib` (the plain command fails to link the cdylib on the native target); the repository recipe runner builds and verifies the component. This source has not passed an installed-host acceptance test.
