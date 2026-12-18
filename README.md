@@ -2,69 +2,45 @@
 
 Glixo extensions maintained by [Tomislav Medanovic](https://github.com/tmedanovic). This is the home for extensions we select to ship with Glixo, and for examples other developers can use to build their own.
 
-Write extensions in **C#, Go, Rust, or TypeScript**. Browse the projects below, choose your preferred language, and adapt the code for your own extension. Inclusion in an app release is decided separately; being in this repository does not mean an extension is already bundled.
+There is **one format** for an extension: a Markdown page, `glixo.md`, and the TypeScript in it. Each example here is that
+format, shown three ways: the TypeScript you write, the `glixo.md` page it is packed into, and the Flow the same function
+makes. Being in this repository does not mean an extension is bundled with a Glixo release.
 
 ## Choose an example
 
-Each code example has a folder for all four languages.
-
 | Example | What it does |
 | --- | --- |
-| [Ollama provider](references/ollama-provider) | Connects Glixo to Ollama for model discovery, chat, and tool calls. |
+| [Ask a local model](references/ollama-provider) | Lists the models of an Ollama server and asks one a question. |
 | [Workspace health](references/workspace-health) | Checks a workspace and reports problems. |
 | [Document search](references/document-index) | Searches project files and returns matching excerpts. |
 | [Extension storage](references/workspace-storage) | Saves and reads extension data. |
 | [Issue lookup](references/issue-lookup-mcp) | Looks up issues through an MCP server. |
-| [Mail watcher](references/mail-watch) | Watches a Microsoft 365 inbox and sends new-mail events to Glixo. |
-| [Conversation insights](references/conversation-insights) | Counts messages and tool usage without saving prompt text. |
-| [Prompt redactor](references/prompt-redactor) | Removes configured text from outgoing messages. |
+| [Mail watcher](references/mail-watch) | Watches an inbox and keeps who sent each new message and when. |
+| [Conversation insights](references/conversation-insights) | Counts messages and tool usage without reading prompt text. |
 | [Workflow text stats](references/workflow-text-stats) | Counts words and characters as a workflow step. |
-| [Custom settings panel](references/accessible-theme) | Adds a panel with a custom Web Component, Glixo's colors, and saved preferences. |
 
 There is also a [review checklist](references/review-checklist) for checking an extension before sharing it.
 
-## Build an example
+Every example is a folder `references/<example>/`:
 
-Start with the Ollama provider in your preferred language: [C#](references/ollama-provider/csharp), [Go](references/ollama-provider/go), [Rust](references/ollama-provider/rust), or [TypeScript](references/ollama-provider/typescript).
+- `typescript/`: the TypeScript as you write it (`src/handler.ts`), with its tests. `npm install && npm test`.
+- `page/glixo.md`: the same code as one page, the form you publish. `page/*.flow.json` is its Flow, `page/cases.json` the cases its code must pass.
 
-Clone this repository and install its JavaScript dependencies:
+All services are made up (`*.example.test`); no real service is involved.
 
-```sh
-git clone https://github.com/tmedanovic/glixo-community-modules.git
-cd glixo-community-modules
-npm ci
-```
+## Check an example
 
-Use Node.js 22.14 or newer. Before building, install the compiler and WebAssembly tools listed for your language in [required tool versions](packages/extension-sdk/support-matrix.json).
-
-For example, build and check the TypeScript Ollama provider:
+Use Node.js 22 or newer.
 
 ```sh
-npm run build:references -- --reference=ollama-provider --language=typescript
+npm run verify        # the layout of every example
+npm run test:pages    # the TypeScript of every page against its cases
+npm run test:modules  # npm install and npm test in every TypeScript module
 ```
 
-Replace `typescript` with `csharp`, `go`, or `rust`. Replace `ollama-provider` with another example's folder name to try it. The command builds in a temporary directory and checks the result.
-
-To check all example manifests and shared files:
-
-```sh
-npm run verify
-```
-
-Building an example does not install it in Glixo. Using services such as Ollama or Microsoft 365 also requires their own setup.
-
-## Build notes
-
-- TypeScript: after `npm ci --install-links`, `npm run build` and `npm test` first build the SDK `dist` they need (`scripts/prepare-sdk.mjs`), so no manual SDK step is required.
-- Go: `go test ./...` also compiles the generated WIT bindings, which exist only after the build recipe (or `componentize-go ... bindings`) has run. To test just the handler code, run `go test` on the handler packages (`./internal/...`, `./mailwatch`, `./storage`, `./provider`).
-- Rust: give every crate its own `CARGO_TARGET_DIR`. All references use the library name `glixo_contribution_guest`, so crates that share a target directory overwrite each other's `glixo_contribution_guest.wasm`. Use `cargo test --locked --lib` for accessible-theme and workspace-storage.
-
-## Make it your own
-
-- The source code is in `references/<example>/<language>/`.
-- `glixo.extension.json` describes what the extension adds and which permissions it needs.
-- [The SDK](packages/extension-sdk) provides shared helpers for each language.
-- [`glxdev`](https://www.npmjs.com/package/@glixo/glxdev) is Glixo's command-line tool for creating, building, and packaging extensions. See the [developer docs](https://docs.glixo.dev/) for its commands and the installation process.
+Start a project of your own from an example with [`glxdev`](https://www.npmjs.com/package/@glixo/glxdev):
+`glxdev new --kind reference --reference workflow-text-stats --package-id org.example.text-stats --name "Text statistics" --publisher org.example`.
+See the [developer docs](https://docs.glixo.dev/) for the page format and the commands.
 
 ## License
 

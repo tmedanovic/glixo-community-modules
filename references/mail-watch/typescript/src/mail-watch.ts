@@ -1,5 +1,4 @@
-import type { Broker, BrokerRequest } from '@glixo/extension-sdk/http';
-import type { ScopedState } from '@glixo/extension-sdk/state';
+import type { Broker, BrokerRequest, ScopedState } from "./host-types.js";
 
 export const REFERENCE_ID = 'mail-watch';
 export const CONTRIBUTION_ID = 'mail-watch';

@@ -1,5 +1,9 @@
-# TypeScript reference
+# mail-watch (TypeScript)
 
-`src/guest.ts` exports the generic contribution WIT `guest.invoke` adapter and delegates to `handleMailWatch`. The handler uses the SDK `Broker` and scoped state. It checks for the invocation's `oauth` resource slot and passes that declared slot name to the broker; no secret value is read from configuration.
+The TypeScript of this example as you write it, before it is packed into a `glixo.md` page (see [`../page/glixo.md`](../page/glixo.md)).
+The handler is in `src/`, its tests in `test/`.
 
-Build the WASM component with the `contribution-typescript-v1` recipe or run `npm ci --ignore-scripts` followed by `npm run build`; run protocol fixtures with `npm test`.
+```sh
+npm install
+npm test
+```
