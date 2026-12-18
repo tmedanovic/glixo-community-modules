@@ -36,6 +36,7 @@ Your agent, Flow and the screen use these. The text under each heading is what y
 Returns the summary of one issue, for example `DEMO-17`.
 
 - Changes: nothing
+- Asks first: yes
 - Takes: Issue key (text), the key of the issue, like DEMO-17
 - Returns: Issue key (text), the key that was asked for
 - Returns: Summary (text), what the server says about it
