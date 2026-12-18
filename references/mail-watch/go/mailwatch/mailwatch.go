@@ -25,8 +25,8 @@ const (
 )
 
 type Checkpoint struct {
-	Initialized bool `json:"initialized,omitempty"`
-	Initializing bool `json:"initializing,omitempty"`
+	Initialized bool `json:"initialized"`
+	Initializing bool `json:"initializing"`
 	DeltaURL string `json:"deltaUrl,omitempty"`
 	PendingURL string `json:"pendingUrl,omitempty"`
 }
