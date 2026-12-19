@@ -6,7 +6,7 @@ is an example service, mail.example.test.
 - Package: me.mail-watch
 - Version: 1.0.0
 - License: MIT
-- Works with: Glixo 0.8.0 or later
+- Works with: Glixo 0.8.1 or later
 - Listing: example
 
 ## Permissions

@@ -6,7 +6,7 @@ no permission.
 - Package: me.workflow-text-stats
 - Version: 1.0.0
 - License: MIT
-- Works with: Glixo 0.8.0 or later
+- Works with: Glixo 0.8.1 or later
 - Listing: example
 
 ## Services

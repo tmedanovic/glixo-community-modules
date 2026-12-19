@@ -6,7 +6,7 @@ the model took. It uses no service and asks for no permission.
 - Package: me.conversation-insights
 - Version: 1.0.0
 - License: MIT
-- Works with: Glixo 0.8.0 or later
+- Works with: Glixo 0.8.1 or later
 - Listing: example
 
 ## Services
