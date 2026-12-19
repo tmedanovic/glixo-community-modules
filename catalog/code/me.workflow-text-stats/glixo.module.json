@@ -1,0 +1,58 @@
+{
+  "artifacts": [
+    {
+      "rid": "any",
+      "sha256": "008a08e62d3a95596a5fbf1bdf0b822842a025abd1741ad26f1461ca67decc7c",
+      "url": "artifacts/me.workflow-text-stats-1.0.0.zip"
+    }
+  ],
+  "capabilities": [
+    "me.workflow-text-stats.tool.textStatsTools.countText"
+  ],
+  "catalog": {
+    "listing": "example"
+  },
+  "channel": "stable",
+  "components": [
+    {
+      "cell": "server",
+      "entry": {
+        "command": "code/extension.mjs"
+      },
+      "id": "code",
+      "runtime": "node"
+    }
+  ],
+  "description": "Counts the words and characters of a text, as a tool a Flow and your agent can call. It uses no service and asks for\nno permission.",
+  "entry": {
+    "command": "code/extension.mjs"
+  },
+  "id": "me.workflow-text-stats",
+  "manifestVersion": 1,
+  "name": "Workflow text stats",
+  "permissions": [
+    "tool.invoke"
+  ],
+  "protocolVersion": "0",
+  "publisherSignature": {
+    "alg": "ed25519",
+    "canonicalizationVersion": 1,
+    "cert": {
+      "expiresAt": "2027-10-12T11:44:18.199Z",
+      "gitUrl": "https://gitlab.com/tmedanovic/glixo.git",
+      "issuedAt": "2026-10-12T11:44:18.199Z",
+      "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
+      "publisherId": "glixo-product"
+    },
+    "certSignature": "gtn8d3vNx7AuQTRq29d7RFImu42H+3hdskh9YaIbzV1pGFyG05k3MvxYTDQLxVuXwCnhogXm4KrqSVYGAZsZDg==",
+    "keyId": "ed25519:b72e0ff934b565440dcabc310451c01b",
+    "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
+    "value": "RL6FD5H7SCAI+uBKVdO1UDQoXxYluK2F3OG62tjJw/IR1wU8YnNnfMLVFxyLrsfMAPX0GBK3APbZffhPizsqCw=="
+  },
+  "requires": [],
+  "runtime": {
+    "kind": "node",
+    "version": "22"
+  },
+  "version": "1.0.0"
+}

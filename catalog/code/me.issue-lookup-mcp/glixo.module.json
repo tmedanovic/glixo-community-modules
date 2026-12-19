@@ -1,0 +1,59 @@
+{
+  "artifacts": [
+    {
+      "rid": "any",
+      "sha256": "be71e01078ab03176777bb19e6f2e95dbbf6000508818c9ab3ec28f23b451776",
+      "url": "artifacts/me.issue-lookup-mcp-1.0.0.zip"
+    }
+  ],
+  "capabilities": [
+    "me.issue-lookup-mcp.tool.issueLookupTools.lookUpIssue"
+  ],
+  "catalog": {
+    "listing": "example"
+  },
+  "channel": "stable",
+  "components": [
+    {
+      "cell": "server",
+      "entry": {
+        "command": "code/extension.mjs"
+      },
+      "id": "code",
+      "runtime": "node"
+    }
+  ],
+  "description": "Looks up the summary of one issue by its key, by asking a tool server over the Model Context Protocol (MCP). The\ntracker is an example service, issues.example.test.",
+  "entry": {
+    "command": "code/extension.mjs"
+  },
+  "id": "me.issue-lookup-mcp",
+  "manifestVersion": 1,
+  "name": "Issue lookup over MCP",
+  "permissions": [
+    "http.client",
+    "tool.invoke"
+  ],
+  "protocolVersion": "0",
+  "publisherSignature": {
+    "alg": "ed25519",
+    "canonicalizationVersion": 1,
+    "cert": {
+      "expiresAt": "2027-10-12T11:44:18.199Z",
+      "gitUrl": "https://gitlab.com/tmedanovic/glixo.git",
+      "issuedAt": "2026-10-12T11:44:18.199Z",
+      "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
+      "publisherId": "glixo-product"
+    },
+    "certSignature": "gtn8d3vNx7AuQTRq29d7RFImu42H+3hdskh9YaIbzV1pGFyG05k3MvxYTDQLxVuXwCnhogXm4KrqSVYGAZsZDg==",
+    "keyId": "ed25519:b72e0ff934b565440dcabc310451c01b",
+    "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
+    "value": "Ke+WZKbkXpEA+LIvMMqiqpPIEcq8/vLPbPUUHxf/vte/nOCXzkSAZyqL9PZ9UO8uC0YTZ/uAp3R7krAjAlUABw=="
+  },
+  "requires": [],
+  "runtime": {
+    "kind": "node",
+    "version": "22"
+  },
+  "version": "1.0.0"
+}

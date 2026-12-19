@@ -1,0 +1,59 @@
+{
+  "artifacts": [
+    {
+      "rid": "any",
+      "sha256": "26132243484db0a0226d0439594358b0965af054e64805c515432c4c9e6341cd",
+      "url": "artifacts/me.conversation-insights-1.0.0.zip"
+    }
+  ],
+  "capabilities": [
+    "me.conversation-insights.tool.conversationInsightsTools.countACompletion",
+    "me.conversation-insights.tool.conversationInsightsTools.countAMessage"
+  ],
+  "catalog": {
+    "listing": "example"
+  },
+  "channel": "stable",
+  "components": [
+    {
+      "cell": "server",
+      "entry": {
+        "command": "code/extension.mjs"
+      },
+      "id": "code",
+      "runtime": "node"
+    }
+  ],
+  "description": "Counts what a chat holds without reading a word of it: how many messages, tool calls and attachments, and how long\nthe model took. It uses no service and asks for no permission.",
+  "entry": {
+    "command": "code/extension.mjs"
+  },
+  "id": "me.conversation-insights",
+  "manifestVersion": 1,
+  "name": "Conversation insights",
+  "permissions": [
+    "tool.invoke"
+  ],
+  "protocolVersion": "0",
+  "publisherSignature": {
+    "alg": "ed25519",
+    "canonicalizationVersion": 1,
+    "cert": {
+      "expiresAt": "2027-10-12T11:44:18.199Z",
+      "gitUrl": "https://gitlab.com/tmedanovic/glixo.git",
+      "issuedAt": "2026-10-12T11:44:18.199Z",
+      "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
+      "publisherId": "glixo-product"
+    },
+    "certSignature": "gtn8d3vNx7AuQTRq29d7RFImu42H+3hdskh9YaIbzV1pGFyG05k3MvxYTDQLxVuXwCnhogXm4KrqSVYGAZsZDg==",
+    "keyId": "ed25519:b72e0ff934b565440dcabc310451c01b",
+    "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
+    "value": "Iwx1uRNIIdZymXql9B6YdDrLNRSSr1pyCWme/T66OgOISRCCjLsOaO9snI5PmnugGU7SSRFtWaUUtadx+cUFBA=="
+  },
+  "requires": [],
+  "runtime": {
+    "kind": "node",
+    "version": "22"
+  },
+  "version": "1.0.0"
+}

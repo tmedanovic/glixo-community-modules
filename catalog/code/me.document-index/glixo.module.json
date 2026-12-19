@@ -1,0 +1,58 @@
+{
+  "artifacts": [
+    {
+      "rid": "any",
+      "sha256": "1692aec84ccc47a5f8c4eebfb0f18fa3d0928ff1e7ddcd2381cd7e68a883fa09",
+      "url": "artifacts/me.document-index-1.0.0.zip"
+    }
+  ],
+  "capabilities": [
+    "me.document-index.tool.documentIndexTools.searchDocuments"
+  ],
+  "catalog": {
+    "listing": "example"
+  },
+  "channel": "stable",
+  "components": [
+    {
+      "cell": "server",
+      "entry": {
+        "command": "code/extension.mjs"
+      },
+      "id": "code",
+      "runtime": "node"
+    }
+  ],
+  "description": "Finds documents by a part of their path and shows a short excerpt of each. It searches the list of documents you pass\nin, each a path with its text.",
+  "entry": {
+    "command": "code/extension.mjs"
+  },
+  "id": "me.document-index",
+  "manifestVersion": 1,
+  "name": "Document index",
+  "permissions": [
+    "tool.invoke"
+  ],
+  "protocolVersion": "0",
+  "publisherSignature": {
+    "alg": "ed25519",
+    "canonicalizationVersion": 1,
+    "cert": {
+      "expiresAt": "2027-10-12T11:44:18.199Z",
+      "gitUrl": "https://gitlab.com/tmedanovic/glixo.git",
+      "issuedAt": "2026-10-12T11:44:18.199Z",
+      "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
+      "publisherId": "glixo-product"
+    },
+    "certSignature": "gtn8d3vNx7AuQTRq29d7RFImu42H+3hdskh9YaIbzV1pGFyG05k3MvxYTDQLxVuXwCnhogXm4KrqSVYGAZsZDg==",
+    "keyId": "ed25519:b72e0ff934b565440dcabc310451c01b",
+    "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
+    "value": "Nh99BgcgpsbeeqWITINFbchXYhPqR+2kgawe/XVs3qCH31UcqV4qMkeLrEk4qXsTdREON0R4pfomF1YjyH1DDA=="
+  },
+  "requires": [],
+  "runtime": {
+    "kind": "node",
+    "version": "22"
+  },
+  "version": "1.0.0"
+}

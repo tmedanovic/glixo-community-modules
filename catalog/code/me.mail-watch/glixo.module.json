@@ -1,0 +1,63 @@
+{
+  "artifacts": [
+    {
+      "rid": "any",
+      "sha256": "ffa75e22530241976e136f682c513bb4ca1db8660e58974338202ecf08eec523",
+      "url": "artifacts/me.mail-watch-1.0.0.zip"
+    }
+  ],
+  "capabilities": [
+    "me.mail-watch.config.settings",
+    "me.mail-watch.health.mailHealthCheck",
+    "me.mail-watch.source.mailMessageSource"
+  ],
+  "catalog": {
+    "listing": "example"
+  },
+  "channel": "stable",
+  "components": [
+    {
+      "cell": "server",
+      "entry": {
+        "command": "code/extension.mjs"
+      },
+      "id": "code",
+      "runtime": "node"
+    }
+  ],
+  "description": "Watches an inbox for new messages and keeps who sent each one and when it arrived, never the text. The mail service\nis an example service, mail.example.test.",
+  "entry": {
+    "command": "code/extension.mjs"
+  },
+  "id": "me.mail-watch",
+  "manifestVersion": 1,
+  "name": "Mail watch",
+  "permissions": [
+    "http.client",
+    "service.activate",
+    "data.query",
+    "events.publish"
+  ],
+  "protocolVersion": "0",
+  "publisherSignature": {
+    "alg": "ed25519",
+    "canonicalizationVersion": 1,
+    "cert": {
+      "expiresAt": "2027-10-12T11:44:18.199Z",
+      "gitUrl": "https://gitlab.com/tmedanovic/glixo.git",
+      "issuedAt": "2026-10-12T11:44:18.199Z",
+      "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
+      "publisherId": "glixo-product"
+    },
+    "certSignature": "gtn8d3vNx7AuQTRq29d7RFImu42H+3hdskh9YaIbzV1pGFyG05k3MvxYTDQLxVuXwCnhogXm4KrqSVYGAZsZDg==",
+    "keyId": "ed25519:b72e0ff934b565440dcabc310451c01b",
+    "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
+    "value": "7X3lcW8snpbi5QGuFrmvjDFU2IGQDuM7pfUHCgj7BbIjDScjCMuNQgRA4sa6Kawk5CL30aUS0pj0q86H2CtbDg=="
+  },
+  "requires": [],
+  "runtime": {
+    "kind": "node",
+    "version": "22"
+  },
+  "version": "1.0.0"
+}

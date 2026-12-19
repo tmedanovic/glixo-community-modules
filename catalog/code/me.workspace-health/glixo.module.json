@@ -1,0 +1,58 @@
+{
+  "artifacts": [
+    {
+      "rid": "any",
+      "sha256": "8cae0c17ba5124837118fe6a62125a387e62e9e15787f1584d8c8982cbcdd89d",
+      "url": "artifacts/me.workspace-health-1.0.0.zip"
+    }
+  ],
+  "capabilities": [
+    "me.workspace-health.tool.workspaceHealthTools.checkFiles"
+  ],
+  "catalog": {
+    "listing": "example"
+  },
+  "channel": "stable",
+  "components": [
+    {
+      "cell": "server",
+      "entry": {
+        "command": "code/extension.mjs"
+      },
+      "id": "code",
+      "runtime": "node"
+    }
+  ],
+  "description": "Summarises a list of files: how many, how big, which kinds, and the largest ten. You pass in the list, each a path\nwith its size.",
+  "entry": {
+    "command": "code/extension.mjs"
+  },
+  "id": "me.workspace-health",
+  "manifestVersion": 1,
+  "name": "Workspace health",
+  "permissions": [
+    "tool.invoke"
+  ],
+  "protocolVersion": "0",
+  "publisherSignature": {
+    "alg": "ed25519",
+    "canonicalizationVersion": 1,
+    "cert": {
+      "expiresAt": "2027-10-12T11:44:18.199Z",
+      "gitUrl": "https://gitlab.com/tmedanovic/glixo.git",
+      "issuedAt": "2026-10-12T11:44:18.199Z",
+      "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
+      "publisherId": "glixo-product"
+    },
+    "certSignature": "gtn8d3vNx7AuQTRq29d7RFImu42H+3hdskh9YaIbzV1pGFyG05k3MvxYTDQLxVuXwCnhogXm4KrqSVYGAZsZDg==",
+    "keyId": "ed25519:b72e0ff934b565440dcabc310451c01b",
+    "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
+    "value": "OnZZ/gck1QIkXWWZqT+QwS7s2SnPMqSVZqTJHiHkEL3JBJ3my8X69f8ekH5Sl6sOF+zYrdUsRMyM7KPksNQzCQ=="
+  },
+  "requires": [],
+  "runtime": {
+    "kind": "node",
+    "version": "22"
+  },
+  "version": "1.0.0"
+}

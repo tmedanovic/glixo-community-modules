@@ -1,0 +1,58 @@
+{
+  "artifacts": [
+    {
+      "rid": "any",
+      "sha256": "34dbd96bca2c33c6e0cacd31e2b386ad864791524e6e6357fce86ec2ed97629f",
+      "url": "artifacts/me.workspace-storage-1.0.0.zip"
+    }
+  ],
+  "capabilities": [
+    "me.workspace-storage.tool.workspaceStorageTools.runStorageOperation"
+  ],
+  "catalog": {
+    "listing": "example"
+  },
+  "channel": "stable",
+  "components": [
+    {
+      "cell": "server",
+      "entry": {
+        "command": "code/extension.mjs"
+      },
+      "id": "code",
+      "runtime": "node"
+    }
+  ],
+  "description": "Reads and writes small values by key, inside one fixed namespace. You pass in the store and get it back, so values\ncarry from one call to the next.",
+  "entry": {
+    "command": "code/extension.mjs"
+  },
+  "id": "me.workspace-storage",
+  "manifestVersion": 1,
+  "name": "Workspace storage",
+  "permissions": [
+    "tool.invoke"
+  ],
+  "protocolVersion": "0",
+  "publisherSignature": {
+    "alg": "ed25519",
+    "canonicalizationVersion": 1,
+    "cert": {
+      "expiresAt": "2027-10-12T11:44:18.199Z",
+      "gitUrl": "https://gitlab.com/tmedanovic/glixo.git",
+      "issuedAt": "2026-10-12T11:44:18.199Z",
+      "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
+      "publisherId": "glixo-product"
+    },
+    "certSignature": "gtn8d3vNx7AuQTRq29d7RFImu42H+3hdskh9YaIbzV1pGFyG05k3MvxYTDQLxVuXwCnhogXm4KrqSVYGAZsZDg==",
+    "keyId": "ed25519:b72e0ff934b565440dcabc310451c01b",
+    "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
+    "value": "9H7WXbdE9pnKyQiujBJ90iTf9Di0tCd/ZyhUunCLAcSOF4u8GSYv+wQ7tIwW8lD2Gb5k+3KYqwxykH/z6rPiDg=="
+  },
+  "requires": [],
+  "runtime": {
+    "kind": "node",
+    "version": "22"
+  },
+  "version": "1.0.0"
+}

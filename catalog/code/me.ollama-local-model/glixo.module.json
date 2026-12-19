@@ -1,0 +1,60 @@
+{
+  "artifacts": [
+    {
+      "rid": "any",
+      "sha256": "d6cb84f361c62d3f85adf2952c821fdbd86074342dc1af777006b7f3f25eed4e",
+      "url": "artifacts/me.ollama-local-model-1.0.0.zip"
+    }
+  ],
+  "capabilities": [
+    "me.ollama-local-model.tool.localModelTools.askALocalModel",
+    "me.ollama-local-model.tool.localModelTools.listModels"
+  ],
+  "catalog": {
+    "listing": "example"
+  },
+  "channel": "stable",
+  "components": [
+    {
+      "cell": "server",
+      "entry": {
+        "command": "code/extension.mjs"
+      },
+      "id": "code",
+      "runtime": "node"
+    }
+  ],
+  "description": "Lists the models of a local Ollama server and asks one of them a question. The server is an example service,\nollama.example.test.",
+  "entry": {
+    "command": "code/extension.mjs"
+  },
+  "id": "me.ollama-local-model",
+  "manifestVersion": 1,
+  "name": "Ask a local model",
+  "permissions": [
+    "http.client",
+    "tool.invoke"
+  ],
+  "protocolVersion": "0",
+  "publisherSignature": {
+    "alg": "ed25519",
+    "canonicalizationVersion": 1,
+    "cert": {
+      "expiresAt": "2027-10-12T11:44:18.199Z",
+      "gitUrl": "https://gitlab.com/tmedanovic/glixo.git",
+      "issuedAt": "2026-10-12T11:44:18.199Z",
+      "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
+      "publisherId": "glixo-product"
+    },
+    "certSignature": "gtn8d3vNx7AuQTRq29d7RFImu42H+3hdskh9YaIbzV1pGFyG05k3MvxYTDQLxVuXwCnhogXm4KrqSVYGAZsZDg==",
+    "keyId": "ed25519:b72e0ff934b565440dcabc310451c01b",
+    "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
+    "value": "AXyyQ33foYrTMsD6SXeubq16UORubTiCIcqSTbpdMmQ3QwiMuvkwKLQnUh79ZVnRCtjn9gkLiZgv9u8+kTlkCA=="
+  },
+  "requires": [],
+  "runtime": {
+    "kind": "node",
+    "version": "22"
+  },
+  "version": "1.0.0"
+}
