@@ -2,7 +2,7 @@
   "artifacts": [
     {
       "rid": "any",
-      "sha256": "26132243484db0a0226d0439594358b0965af054e64805c515432c4c9e6341cd",
+      "sha256": "628e4ee8a6147aafe1f6854f15147a15ebc2e1d0c09a40dd47af770ac80e7ba9",
       "url": "artifacts/me.conversation-insights-1.0.0.zip"
     }
   ],
@@ -48,7 +48,7 @@
     "certSignature": "gtn8d3vNx7AuQTRq29d7RFImu42H+3hdskh9YaIbzV1pGFyG05k3MvxYTDQLxVuXwCnhogXm4KrqSVYGAZsZDg==",
     "keyId": "ed25519:b72e0ff934b565440dcabc310451c01b",
     "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
-    "value": "Iwx1uRNIIdZymXql9B6YdDrLNRSSr1pyCWme/T66OgOISRCCjLsOaO9snI5PmnugGU7SSRFtWaUUtadx+cUFBA=="
+    "value": "Bi10vWbfZ+9FUdD//PbRqTA3W9BT7I951Nr7e77dbAhbe7SBGh8Wdr2I77pFj0G/2ot0JbONB2ZAk8Jr74lwAA=="
   },
   "requires": [],
   "runtime": {

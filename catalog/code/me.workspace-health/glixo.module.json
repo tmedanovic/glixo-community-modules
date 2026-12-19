@@ -2,7 +2,7 @@
   "artifacts": [
     {
       "rid": "any",
-      "sha256": "8cae0c17ba5124837118fe6a62125a387e62e9e15787f1584d8c8982cbcdd89d",
+      "sha256": "8a147390a044589bc3e7daa62f799ed95f95e4d48a796a7b356669d8c740a7fd",
       "url": "artifacts/me.workspace-health-1.0.0.zip"
     }
   ],
@@ -47,7 +47,7 @@
     "certSignature": "gtn8d3vNx7AuQTRq29d7RFImu42H+3hdskh9YaIbzV1pGFyG05k3MvxYTDQLxVuXwCnhogXm4KrqSVYGAZsZDg==",
     "keyId": "ed25519:b72e0ff934b565440dcabc310451c01b",
     "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
-    "value": "OnZZ/gck1QIkXWWZqT+QwS7s2SnPMqSVZqTJHiHkEL3JBJ3my8X69f8ekH5Sl6sOF+zYrdUsRMyM7KPksNQzCQ=="
+    "value": "ojqUD4tTdY25iif9aJFGI4n1OTrvRtlXEJY8yNbNMuYwRaUpsFtQtl7xuHQcBfS23zoBOEKOr4hVptD6x3ENBw=="
   },
   "requires": [],
   "runtime": {

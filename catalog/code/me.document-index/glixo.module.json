@@ -2,7 +2,7 @@
   "artifacts": [
     {
       "rid": "any",
-      "sha256": "1692aec84ccc47a5f8c4eebfb0f18fa3d0928ff1e7ddcd2381cd7e68a883fa09",
+      "sha256": "97404dff2af8e21cb4edbfca64c0b417a1ffe73646c056e19fc6fe9f03f83108",
       "url": "artifacts/me.document-index-1.0.0.zip"
     }
   ],
@@ -47,7 +47,7 @@
     "certSignature": "gtn8d3vNx7AuQTRq29d7RFImu42H+3hdskh9YaIbzV1pGFyG05k3MvxYTDQLxVuXwCnhogXm4KrqSVYGAZsZDg==",
     "keyId": "ed25519:b72e0ff934b565440dcabc310451c01b",
     "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
-    "value": "Nh99BgcgpsbeeqWITINFbchXYhPqR+2kgawe/XVs3qCH31UcqV4qMkeLrEk4qXsTdREON0R4pfomF1YjyH1DDA=="
+    "value": "ydKb4SVAALvUpZdEcFIQheDxuGg+ET8cWgDD2O/jxB9TOzIlyv4yjxCoKrUiewaBQRUXiH5xxOXO022nttOGCA=="
   },
   "requires": [],
   "runtime": {

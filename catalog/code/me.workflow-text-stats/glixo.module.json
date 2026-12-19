@@ -2,7 +2,7 @@
   "artifacts": [
     {
       "rid": "any",
-      "sha256": "008a08e62d3a95596a5fbf1bdf0b822842a025abd1741ad26f1461ca67decc7c",
+      "sha256": "8f2f0f9b98c225be7541d05aad437056e5ec674488417c35bf885f1a8b640b62",
       "url": "artifacts/me.workflow-text-stats-1.0.0.zip"
     }
   ],
@@ -47,7 +47,7 @@
     "certSignature": "gtn8d3vNx7AuQTRq29d7RFImu42H+3hdskh9YaIbzV1pGFyG05k3MvxYTDQLxVuXwCnhogXm4KrqSVYGAZsZDg==",
     "keyId": "ed25519:b72e0ff934b565440dcabc310451c01b",
     "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
-    "value": "RL6FD5H7SCAI+uBKVdO1UDQoXxYluK2F3OG62tjJw/IR1wU8YnNnfMLVFxyLrsfMAPX0GBK3APbZffhPizsqCw=="
+    "value": "z+GKlrD334s2gHYlHGxjHMjzDwzEXyb0DNV3eDYaPlTcjji6wmm3llezb0wpS5s3Y+usp7sKncCC/UGXQg6zDA=="
   },
   "requires": [],
   "runtime": {

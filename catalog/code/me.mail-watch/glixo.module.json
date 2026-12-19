@@ -2,7 +2,7 @@
   "artifacts": [
     {
       "rid": "any",
-      "sha256": "ffa75e22530241976e136f682c513bb4ca1db8660e58974338202ecf08eec523",
+      "sha256": "7e67faa97138761aa6158551e05a35233401a1cd1b1ed579a18d962d2944718a",
       "url": "artifacts/me.mail-watch-1.0.0.zip"
     }
   ],
@@ -52,7 +52,7 @@
     "certSignature": "gtn8d3vNx7AuQTRq29d7RFImu42H+3hdskh9YaIbzV1pGFyG05k3MvxYTDQLxVuXwCnhogXm4KrqSVYGAZsZDg==",
     "keyId": "ed25519:b72e0ff934b565440dcabc310451c01b",
     "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
-    "value": "7X3lcW8snpbi5QGuFrmvjDFU2IGQDuM7pfUHCgj7BbIjDScjCMuNQgRA4sa6Kawk5CL30aUS0pj0q86H2CtbDg=="
+    "value": "9T/LoirHu6eR+hQGKaa9NA9G4pKRJmGwcA0WJda7I8foFAz6P+E6ECCrJTrRP4NWVFKQagYu4O3wp/fYE5huCg=="
   },
   "requires": [],
   "runtime": {

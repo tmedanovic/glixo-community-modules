@@ -2,7 +2,7 @@
   "artifacts": [
     {
       "rid": "any",
-      "sha256": "d6cb84f361c62d3f85adf2952c821fdbd86074342dc1af777006b7f3f25eed4e",
+      "sha256": "78c5162cee77339c5d413cd3f6fcca0f51931c0534720850957b456ba9dff201",
       "url": "artifacts/me.ollama-local-model-1.0.0.zip"
     }
   ],
@@ -49,7 +49,7 @@
     "certSignature": "gtn8d3vNx7AuQTRq29d7RFImu42H+3hdskh9YaIbzV1pGFyG05k3MvxYTDQLxVuXwCnhogXm4KrqSVYGAZsZDg==",
     "keyId": "ed25519:b72e0ff934b565440dcabc310451c01b",
     "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
-    "value": "AXyyQ33foYrTMsD6SXeubq16UORubTiCIcqSTbpdMmQ3QwiMuvkwKLQnUh79ZVnRCtjn9gkLiZgv9u8+kTlkCA=="
+    "value": "Y3Fh/v2X6JRiks3+okxQAu5PsZgMemh0BL4RrQxq/GABXLNlkJYiPP2IrohCaBlokI+Gto3k0n96V7ezGPyXBg=="
   },
   "requires": [],
   "runtime": {

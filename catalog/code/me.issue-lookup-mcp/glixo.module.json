@@ -2,7 +2,7 @@
   "artifacts": [
     {
       "rid": "any",
-      "sha256": "be71e01078ab03176777bb19e6f2e95dbbf6000508818c9ab3ec28f23b451776",
+      "sha256": "a1e1738eb04fb3c1df2517e1fbe80ed294318f54445bba91cef926eae7f310d4",
       "url": "artifacts/me.issue-lookup-mcp-1.0.0.zip"
     }
   ],
@@ -48,7 +48,7 @@
     "certSignature": "gtn8d3vNx7AuQTRq29d7RFImu42H+3hdskh9YaIbzV1pGFyG05k3MvxYTDQLxVuXwCnhogXm4KrqSVYGAZsZDg==",
     "keyId": "ed25519:b72e0ff934b565440dcabc310451c01b",
     "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
-    "value": "Ke+WZKbkXpEA+LIvMMqiqpPIEcq8/vLPbPUUHxf/vte/nOCXzkSAZyqL9PZ9UO8uC0YTZ/uAp3R7krAjAlUABw=="
+    "value": "17tKBR/HePKN1rkOae6JslkOpY4eup4MdrtN3jqwaGtHJRFQrxJBnuruCQ50uZGAorQWGHqdf7NdmON/iulBAA=="
   },
   "requires": [],
   "runtime": {
