@@ -6,6 +6,7 @@
 //   mock        the answer of each api of the page, by id ("Issue server" is issueServerApi); get and post return it
 //   expect      what the function must return; throws: what it must throw
 //   expectCall  the first request the code made: { path, body } for a post, { path, query } for a get
+// A case { source, items, arrives? } is not run here: it is what a source's service answers in the page's demo.
 // good(message) and bad(message), Glixo's answers of a health check, are stood in as { good, message }.
 // good(message) and bad(message), Glixo's answers of a health check, are stood in as { good, message }.
 // The code is the text of the page: the ts block under the function heading, run with its Takes lines as parameters.
@@ -36,7 +37,8 @@ export function readPage(text) {
 export async function runCases(id) {
   const folder = join(root, id, 'page');
   const page = readPage(readFileSync(join(folder, 'glixo.md'), 'utf8'));
-  const cases = JSON.parse(readFileSync(join(folder, 'cases.json'), 'utf8'));
+  // A case with `source` gives the records a demo's table shows; no function runs for it.
+  const cases = JSON.parse(readFileSync(join(folder, 'cases.json'), 'utf8')).filter((item) => item.source === undefined);
   const scratch = mkdtempSync(join(tmpdir(), 'page-cases-'));
   let failed = 0;
   try {
