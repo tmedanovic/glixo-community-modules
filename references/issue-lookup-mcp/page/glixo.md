@@ -54,3 +54,26 @@ if (!Array.isArray(content)) throw "mcp_result_content_missing";
 if (content.length !== 1 || content[0]?.type !== "text" || typeof content[0].text !== "string") throw "mcp_result_content_invalid";
 return { issueKey, summary: content[0].text };
 ```
+
+## Interface
+
+### Issues *screen*
+
+- Placement: applications
+- Icon: search
+
+#### Look up an issue *button*
+
+- Label: Look up an issue
+- On click: Open [Issue dialog](#issue-dialog)
+
+### Issue *dialog*
+
+- Title: Look up an issue
+- Submit label: Look up
+- On submit: [Look up issue](#look-up-issue), then Set [Summary](#issue-dialog) to the result
+
+| Field | Control | Label | Placeholder | Required |
+|---|---|---|---|---|
+| Issue key | text-input | Issue key | DEMO-17 | yes |
+| Summary | output | Summary | | |

@@ -1,4 +1,11 @@
 [
+  { "fn": "List models", "name": "two made-up models",
+    "args": {}, "mock": { "localModelServerApi": { "models": [ { "name": "llama3.2" }, { "name": "gemma3" } ] } },
+    "expect": ["llama3.2", "gemma3"] },
+  { "fn": "Ask a local model", "name": "a made-up answer",
+    "args": { "model": "llama3.2", "question": "Why is the sky blue?", "contextWindowTokens": 8192, "maximumAnswerTokens": 0 },
+    "mock": { "localModelServerApi": { "message": { "role": "assistant", "content": "Air scatters blue light more than the other colors, so blue reaches your eyes from every part of the sky." }, "done": true, "done_reason": "stop" } },
+    "expect": { "answer": "Air scatters blue light more than the other colors, so blue reaches your eyes from every part of the sky.", "finish": "stop", "inputTokens": 0, "outputTokens": 0 } },
   { "fn": "List models", "name": "tags of the published example",
     "args": {}, "mock": { "localModelServerApi": { "models": [ { "name": "deepseek-r1:latest", "model": "deepseek-r1:latest" }, { "model": "llama3.2" }, { "size": 1 } ] } },
     "expect": ["deepseek-r1:latest", "llama3.2"], "expectCall": { "path": "/api/tags", "query": {} } },

@@ -84,3 +84,35 @@ return {
   outputTokens: Number.isSafeInteger(reply.eval_count) ? reply.eval_count : 0,
 };
 ```
+
+## Interface
+
+### Local models *screen*
+
+- Placement: applications
+- Icon: cpu
+
+#### Ask a question *button*
+
+- Label: Ask a question
+- On click: Open [Question dialog](#question-dialog)
+
+### Question *dialog*
+
+- Title: Ask a local model
+- Submit label: Ask
+- On submit: [Ask a local model](#ask-a-local-model), then Set [Answer](#question-dialog) to the result
+
+| Field | Control | Label | Placeholder | Required |
+|---|---|---|---|---|
+| Models | output | Models on the server | | |
+| Model | text-input | Model | llama3.2 | yes |
+| Question | textarea | Question | | yes |
+| Context window tokens | number-input | Context window tokens | 8192 | yes |
+| Maximum answer tokens | number-input | Longest answer, in tokens (empty for no limit) | | |
+| Answer | output | Answer | | |
+
+#### Show models *button*
+
+- Label: Show models
+- On click: [List models](#list-models), then Set [Models](#question-dialog) to the result

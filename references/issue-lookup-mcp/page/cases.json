@@ -1,4 +1,5 @@
 [
+ {"name":"a made-up issue","args":{"issueKey":"DEMO-17"},"mock":{"issueServerApi":{"jsonrpc":"2.0","id":1,"result":{"content":[{"type":"text","text":"The sign-in page shows an error after a correct password."}]}}},"expect":{"issueKey":"DEMO-17","summary":"The sign-in page shows an error after a correct password."}},
  {"name":"DEMO-17 (golden stateless-streamable-http)","args":{"issueKey":"DEMO-17"},"mock":{"issueServerApi":{"jsonrpc":"2.0","id":1,"result":{"content":[{"type":"text","text":"bounded issue metadata"}]}}},"expect":{"issueKey":"DEMO-17","summary":"bounded issue metadata"},"expectCall":{"path":"/mcp","body":{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"issues.lookup","arguments":{"issueKey":"DEMO-17"}}}}},
  {"name":"bad key","args":{"issueKey":"demo-17"},"mock":{"issueServerApi":{}},"throws":"issue_key_invalid"},
  {"name":"key with zero number","args":{"issueKey":"DEMO-0"},"mock":{"issueServerApi":{}},"throws":"issue_key_invalid"},
