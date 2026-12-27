@@ -4,7 +4,7 @@ Finds documents by a part of their path and shows a short excerpt of each. It se
 in, each a path with its text.
 
 - Package: me.document-index
-- Version: 1.0.0
+- Version: 2.0.0
 - License: MIT
 - Works with: Glixo 0.8.1 or later
 - Listing: example
@@ -15,7 +15,7 @@ in, each a path with its text.
 
 Your agent, Flow and the screen use these. The text under each heading is what your agent reads.
 
-- Runs on: server
+- Runs on: Default machine
 
 #### Search documents
 
@@ -23,7 +23,7 @@ Finds the documents whose path holds the query (capital letters do not matter), 
 A document of more than 4096 bytes gets no excerpt; the others get their first bytes, never cut inside a character.
 Example documents: `[{"path":"docs/guide.md","text":"# Guide"},{"path":"docs/api.md","text":"# API"}]`.
 
-- Changes: nothing
+- Effect: read
 - Takes: Query (text), the part of a path to look for
 - Takes: Documents (data), a list of items with a relative path and their text
 - Takes: Limit (number), how many documents at most, from 1 to 20

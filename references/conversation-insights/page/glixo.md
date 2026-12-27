@@ -4,7 +4,7 @@ Counts what a chat holds without reading a word of it: how many messages, tool c
 the model took. It uses no service and asks for no permission.
 
 - Package: me.conversation-insights
-- Version: 1.0.0
+- Version: 2.0.0
 - License: MIT
 - Works with: Glixo 0.8.1 or later
 - Listing: example
@@ -15,7 +15,7 @@ the model took. It uses no service and asks for no permission.
 
 Your agent, Flow and the screen use these. The text under each heading is what your agent reads.
 
-- Runs on: server
+- Runs on: Default machine
 
 A count that is missing, negative or not a whole number is read as 0. The tools take counts and sizes only, never the
 text of a message, so they cannot copy what was said.
@@ -25,7 +25,7 @@ text of a message, so they cannot copy what was said.
 Counts what one committed message holds, from its role and its counts. A user message adds one user message, an
 assistant message one assistant message, any other role neither.
 
-- Changes: nothing
+- Effect: read
 - Takes: Role (text), the role of the message, like user or assistant
 - Takes: Tool call count (number), how many tool calls the message holds
 - Takes: Tool result count (number), how many tool results the message holds
@@ -54,7 +54,7 @@ return {
 Counts one finished model answer: how long it took, how many messages went in, and what the provider says it used. The
 provider's own token counts are kept apart from the character sizes, which are estimates.
 
-- Changes: nothing
+- Effect: read
 - Takes: Latency milliseconds (number), how long the answer took
 - Takes: User message count (number), the user messages sent
 - Takes: Assistant message count (number), the assistant messages sent

@@ -4,7 +4,7 @@ Lists the models of a local Ollama server and asks one of them a question. The s
 ollama.example.test.
 
 - Package: me.ollama-local-model
-- Version: 1.0.0
+- Version: 2.0.0
 - License: MIT
 - Works with: Glixo 0.8.1 or later
 - Listing: example
@@ -28,13 +28,13 @@ The made-up Ollama server. Every call is one request and one answer.
 
 Your agent, Flow and the screen use these. The text under each heading is what your agent reads.
 
-- Runs on: server
+- Runs on: Default machine
 
 #### List models
 
 Lists the names of the models the local server has.
 
-- Changes: nothing
+- Effect: read
 - Returns: Models (list of text), the names of the models
 
 ```ts
@@ -51,7 +51,7 @@ return models;
 Sends one question to one model and returns its answer. The context window is always sent, so the server's own default
 cannot silently choose a larger one. A model that answers with a tool call finishes with `tool`.
 
-- Changes: nothing
+- Effect: send
 - Asks first: yes
 - Takes: Model (text), the name of the model, like llama3.2
 - Takes: Question (text), what to ask

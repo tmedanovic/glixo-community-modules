@@ -4,7 +4,7 @@ Watches an inbox for new messages and keeps who sent each one and when it arrive
 is an example service, mail.example.test.
 
 - Package: me.mail-watch
-- Version: 1.0.0
+- Version: 2.0.0
 - License: MIT
 - Works with: Glixo 0.8.1 or later
 - Listing: example
@@ -47,7 +47,7 @@ The one place that talks to the made-up mail service.
 Brings the inbox's new messages into Glixo, oldest first, so a read that stops half way loses nothing.
 
 - Record: [Mail message record](#mail-message-record)
-- Runs on: server
+- Runs on: Default machine
 - Reads: [Mail api](#mail-api) `/inbox/messages`
 - With: fields = `id,from,receivedAt`
 - Page size: 10, sent as `top`
@@ -58,7 +58,7 @@ Brings the inbox's new messages into Glixo, oldest first, so a read that stops h
 
 Says whether the mail service still answers.
 
-- Runs on: server
+- Runs on: Default machine
 - Every: 15 minutes
 
 #### Check

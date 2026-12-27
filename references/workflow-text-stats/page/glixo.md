@@ -4,7 +4,7 @@ Counts the words and characters of a text, as a tool a Flow and your agent can c
 no permission.
 
 - Package: me.workflow-text-stats
-- Version: 1.0.0
+- Version: 2.0.0
 - License: MIT
 - Works with: Glixo 0.8.1 or later
 - Listing: example
@@ -15,7 +15,7 @@ no permission.
 
 Your agent, Flow and the screen use these. The text under each heading is what your agent reads.
 
-- Runs on: server
+- Runs on: Default machine
 
 A character is one Unicode scalar value, and a word is a run of them between white space. White space is the fixed set
 U+0009 to U+000D, U+0020, U+0085, U+00A0, U+1680, U+2000 to U+200A, U+2028, U+2029, U+202F, U+205F and U+3000.
@@ -25,7 +25,7 @@ U+0009 to U+000D, U+0020, U+0085, U+00A0, U+1680, U+2000 to U+200A, U+2028, U+20
 Counts the words and the characters of a text. Words shorter than the minimum length are left out of the word count
 only. Refuses a text of more than 65,536 characters.
 
-- Changes: nothing
+- Effect: read
 - Takes: Text (text), the text to count
 - Takes: Include whitespace (yes/no), whether white space counts as characters
 - Takes: Minimum word length (number), the shortest run that counts as a word, from 1 to 128

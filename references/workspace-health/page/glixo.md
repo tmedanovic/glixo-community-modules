@@ -4,7 +4,7 @@ Summarises a list of files: how many, how big, which kinds, and the largest ten.
 with its size.
 
 - Package: me.workspace-health
-- Version: 1.0.0
+- Version: 2.0.0
 - License: MIT
 - Works with: Glixo 0.8.1 or later
 - Listing: example
@@ -15,7 +15,7 @@ with its size.
 
 Your agent, Flow and the screen use these. The text under each heading is what your agent reads.
 
-- Runs on: server
+- Runs on: Default machine
 
 #### Check files
 
@@ -23,7 +23,7 @@ Summarises up to a limit of files from a list of paths and sizes. When the list 
 files are counted and the answer says it is a sample (`truncated`), never a total. Example list:
 `[{"path":"src/main.cs","bytes":240},{"path":"README.md","bytes":80},{"path":"notes","bytes":5}]`.
 
-- Changes: nothing
+- Effect: read
 - Takes: Files (data), a list of items with a relative path and a size in bytes
 - Takes: Max files (number), how many files to look at, from 1 to 100
 - Returns: Sampled files (number), how many files were counted

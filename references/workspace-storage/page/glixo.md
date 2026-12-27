@@ -4,7 +4,7 @@ Reads and writes small values by key, inside one fixed namespace. You pass in th
 carry from one call to the next.
 
 - Package: me.workspace-storage
-- Version: 1.0.0
+- Version: 2.0.0
 - License: MIT
 - Works with: Glixo 0.8.1 or later
 - Listing: example
@@ -15,7 +15,7 @@ carry from one call to the next.
 
 Your agent, Flow and the screen use these. The text under each heading is what your agent reads.
 
-- Runs on: server
+- Runs on: Default machine
 
 #### Run storage operation
 
@@ -23,7 +23,7 @@ Gets, sets, lists or deletes one key of the store. A key is 1 to 64 letters (low
 underscores, and starts with a letter or digit; a key like `../outside` is refused. A value is at most 4096 characters.
 Start with an empty store, `{}`.
 
-- Changes: nothing
+- Effect: read
 - Takes: Store (data), the keys and values kept so far
 - Takes: Operation (`get` or `set` or `list` or `delete`), what to do
 - Takes: Key (text), the key to get, set or delete

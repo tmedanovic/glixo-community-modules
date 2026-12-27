@@ -4,7 +4,7 @@ Looks up the summary of one issue by its key, by asking a tool server over the M
 tracker is an example service, issues.example.test.
 
 - Package: me.issue-lookup-mcp
-- Version: 1.0.0
+- Version: 2.0.0
 - License: MIT
 - Works with: Glixo 0.8.1 or later
 - Listing: example
@@ -28,13 +28,13 @@ The made-up MCP server. It answers one tool call per request and keeps no sessio
 
 Your agent, Flow and the screen use these. The text under each heading is what your agent reads.
 
-- Runs on: server
+- Runs on: Default machine
 
 #### Look up issue
 
 Returns the summary of one issue, for example `DEMO-17`.
 
-- Changes: nothing
+- Effect: write
 - Asks first: yes
 - Takes: Issue key (text), the key of the issue, like DEMO-17
 - Returns: Issue key (text), the key that was asked for
