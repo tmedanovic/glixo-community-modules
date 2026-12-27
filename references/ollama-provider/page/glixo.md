@@ -55,7 +55,7 @@ cannot silently choose a larger one. A model that answers with a tool call finis
 - Asks first: yes
 - Takes: Model (text), the name of the model, like llama3.2
 - Takes: Question (text), what to ask
-- Takes: Context window tokens (number), the context window to ask for, from 1 to 32768
+- Takes: Context window tokens (number, optional), the context window to ask for, from 1 to 32768; 8192 when left out
 - Takes: Maximum answer tokens (number), the longest answer to ask for, or 0 for no limit
 - Returns: Answer (text), what the model said
 - Returns: Finish (`stop` or `length` or `tool` or `unknown`), why the model stopped
@@ -64,8 +64,9 @@ cannot silently choose a larger one. A model that answers with a tool call finis
 
 ```ts
 if (typeof model !== "string" || model.trim().length === 0) throw "model_required";
-if (!Number.isSafeInteger(contextWindowTokens) || contextWindowTokens < 1 || contextWindowTokens > 32768) throw "context_window_tokens_must_be_between_1_and_32768";
-const options: Record<string, number> = { num_ctx: contextWindowTokens };
+const contextTokens = contextWindowTokens ?? 8192;
+if (!Number.isSafeInteger(contextTokens) || contextTokens < 1 || contextTokens > 32768) throw "context_window_tokens_must_be_between_1_and_32768";
+const options: Record<string, number> = { num_ctx: contextTokens };
 if (Number.isSafeInteger(maximumAnswerTokens) && maximumAnswerTokens > 0) options.num_predict = maximumAnswerTokens;
 const reply: any = await localModelServerApi.post("/api/chat", {
   model,
@@ -108,7 +109,7 @@ return {
 | Models | output | Models on the server | | |
 | Model | text-input | Model | llama3.2 | yes |
 | Question | textarea | Question | | yes |
-| Context window tokens | number-input | Context window tokens | 8192 | yes |
+| Context window tokens | number-input | Context window tokens (empty for 8192) | 8192 | |
 | Maximum answer tokens | number-input | Longest answer, in tokens (empty for no limit) | | |
 | Answer | output | Answer | | |
 
