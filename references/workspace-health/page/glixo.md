@@ -6,7 +6,7 @@ with its size.
 - Package: me.workspace-health
 - Version: 2.0.0
 - License: MIT
-- Works with: Glixo 0.8.1 or later
+- Works with: Glixo 0.9.0 or later
 - Listing: example
 
 ## Services
