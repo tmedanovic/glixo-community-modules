@@ -68,3 +68,21 @@ const { status } = await mailApi.get("/health");
 if (status !== "ok") return bad("The mail service says " + status);
 return good("The mail service answers");
 ```
+
+## Interface
+
+### Mail *screen*
+
+- Placement: applications
+- Icon: mail
+
+#### Messages *table*
+
+- Rows: [Records](#mail-message-source)
+- Sort: Received at, newest first
+- Empty: No messages yet. New ones show here once the mail service is read.
+
+| Column | Heading |
+|---|---|
+| Sender | From |
+| Received at | Received |
