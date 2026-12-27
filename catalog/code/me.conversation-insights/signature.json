@@ -1,0 +1,19 @@
+{
+  "canonicalizationVersion": 1,
+  "keyId": "ed25519:b72e0ff934b565440dcabc310451c01b",
+  "alg": "ed25519",
+  "value": "ELEJLB+EvzSg5Z854CyqCFuWOvw+xYRhU6jfZPOFyIK+fZu18T+yrs0cEmm1ChqsFMnAAO1HgsImaVDdzFL4Cw==",
+  "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
+  "certSignature": "gtn8d3vNx7AuQTRq29d7RFImu42H+3hdskh9YaIbzV1pGFyG05k3MvxYTDQLxVuXwCnhogXm4KrqSVYGAZsZDg==",
+  "cert": {
+    "publisherId": "glixo-product",
+    "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
+    "gitUrl": "https://gitlab.com/tmedanovic/glixo.git",
+    "issuedAt": "2026-10-12T11:44:18.199Z",
+    "expiresAt": "2027-10-12T11:44:18.199Z"
+  },
+  "id": "me.conversation-insights",
+  "version": "2.0.0",
+  "channel": "stable",
+  "packageDigest": "sha256:5632260e5ac7bf96795d178b3ad34691eedc3da8f7666f628884441f22db58ef"
+}

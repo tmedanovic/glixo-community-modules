@@ -1,0 +1,19 @@
+{
+  "canonicalizationVersion": 1,
+  "keyId": "ed25519:b72e0ff934b565440dcabc310451c01b",
+  "alg": "ed25519",
+  "value": "Xok5T795aa+aTUD0ElOEyQZ7gBT+qrHq+mQTjVGsT4BNzbJXCj0k9ByX4hecnPnUP8j2WWWIQlRNKZfxVEpsBw==",
+  "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
+  "certSignature": "gtn8d3vNx7AuQTRq29d7RFImu42H+3hdskh9YaIbzV1pGFyG05k3MvxYTDQLxVuXwCnhogXm4KrqSVYGAZsZDg==",
+  "cert": {
+    "publisherId": "glixo-product",
+    "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
+    "gitUrl": "https://gitlab.com/tmedanovic/glixo.git",
+    "issuedAt": "2026-10-12T11:44:18.199Z",
+    "expiresAt": "2027-10-12T11:44:18.199Z"
+  },
+  "id": "me.ollama-local-model",
+  "version": "2.0.0",
+  "channel": "stable",
+  "packageDigest": "sha256:42b55085f8cf3d420778a5b821c591ea4a7fc18c50987ff5dd4a499d51b042ed"
+}

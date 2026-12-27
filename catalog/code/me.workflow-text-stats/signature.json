@@ -1,0 +1,19 @@
+{
+  "canonicalizationVersion": 1,
+  "keyId": "ed25519:b72e0ff934b565440dcabc310451c01b",
+  "alg": "ed25519",
+  "value": "G5XOHP32n/8TEP/gBhV+8a0RHg+Ml+JwnwAR1veHLHN7ehWQmfKWUh7/RXXHM8axJwMNpXqNgm5bMbq33A3rBA==",
+  "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
+  "certSignature": "gtn8d3vNx7AuQTRq29d7RFImu42H+3hdskh9YaIbzV1pGFyG05k3MvxYTDQLxVuXwCnhogXm4KrqSVYGAZsZDg==",
+  "cert": {
+    "publisherId": "glixo-product",
+    "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
+    "gitUrl": "https://gitlab.com/tmedanovic/glixo.git",
+    "issuedAt": "2026-10-12T11:44:18.199Z",
+    "expiresAt": "2027-10-12T11:44:18.199Z"
+  },
+  "id": "me.workflow-text-stats",
+  "version": "2.0.0",
+  "channel": "stable",
+  "packageDigest": "sha256:1a64e68685e0c55196a4f72230cc9dbd306c5b1754080ee301f94cf62baa1344"
+}
