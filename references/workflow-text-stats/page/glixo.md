@@ -79,11 +79,11 @@ Counts the words and the characters of a text, white space left out, and says wh
 ```ts
 const wordCount = text.split(/\s+/u).filter((word) => word.length > 0).length;
 const characterCount = Array.from(text.replace(/\s+/gu, "")).length;
-const long = wordCount > 100;
-if (long) {
+if (wordCount > 100) {
   log.info("The text is long");
+  return { wordCount, characterCount, long: true };
 } else {
   log.info("The text is short");
+  return { wordCount, characterCount, long: false };
 }
-return { wordCount, characterCount, long };
 ```
