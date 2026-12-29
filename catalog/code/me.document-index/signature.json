@@ -1,0 +1,19 @@
+{
+  "canonicalizationVersion": 1,
+  "keyId": "ed25519:b72e0ff934b565440dcabc310451c01b",
+  "alg": "ed25519",
+  "value": "d3Ob2mB4+IBFyo35NdwFFF5sXiXLXcw+RS9fG9Lmy5W0qJGs7C3KpupVlGgPyiYPEDYm5bCcMRvcMFF/rrVVBQ==",
+  "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
+  "certSignature": "gtn8d3vNx7AuQTRq29d7RFImu42H+3hdskh9YaIbzV1pGFyG05k3MvxYTDQLxVuXwCnhogXm4KrqSVYGAZsZDg==",
+  "cert": {
+    "publisherId": "glixo-product",
+    "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
+    "gitUrl": "https://gitlab.com/tmedanovic/glixo.git",
+    "issuedAt": "2026-10-12T11:44:18.199Z",
+    "expiresAt": "2027-10-12T11:44:18.199Z"
+  },
+  "id": "me.document-index",
+  "version": "2.0.0",
+  "channel": "stable",
+  "packageDigest": "sha256:bbe7be175be39dc217f2a043f4311aadfbc2e2ca022f183b180c121d12c3cd66"
+}

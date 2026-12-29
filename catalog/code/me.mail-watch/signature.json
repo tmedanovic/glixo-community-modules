@@ -1,0 +1,19 @@
+{
+  "canonicalizationVersion": 1,
+  "keyId": "ed25519:b72e0ff934b565440dcabc310451c01b",
+  "alg": "ed25519",
+  "value": "dPUCTB4V6PcYjTEQuybLnjbOXGk/nKL9bzoQKjR/OvtAzBA2f86WOJLxCCuKWeF3sDqPlWeqrnm/EA799LkrBw==",
+  "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
+  "certSignature": "gtn8d3vNx7AuQTRq29d7RFImu42H+3hdskh9YaIbzV1pGFyG05k3MvxYTDQLxVuXwCnhogXm4KrqSVYGAZsZDg==",
+  "cert": {
+    "publisherId": "glixo-product",
+    "publicKey": "EasGrzajkvxgAraiYrRbspTKaUIXiX66gdYC021W+fw=",
+    "gitUrl": "https://gitlab.com/tmedanovic/glixo.git",
+    "issuedAt": "2026-10-12T11:44:18.199Z",
+    "expiresAt": "2027-10-12T11:44:18.199Z"
+  },
+  "id": "me.mail-watch",
+  "version": "2.0.0",
+  "channel": "stable",
+  "packageDigest": "sha256:5f071b1078a8eb50477b08bec0451d24cb0332ec75161cef19ce88372ba1fe92"
+}
