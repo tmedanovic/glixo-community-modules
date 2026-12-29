@@ -4,7 +4,7 @@ Counts the words and characters of a text, as a tool a Flow and your agent can c
 no permission.
 
 - Package: me.workflow-text-stats
-- Version: 2.0.0
+- Version: 2.1.0
 - License: MIT
 - Works with: Glixo 0.9.0 or later
 - Listing: example
@@ -57,4 +57,33 @@ for (const scalar of scalars) {
 }
 if (wordLength >= minimumWordLength) wordCount += 1;
 return { wordCount, characterCount };
+```
+
+### Count a text *workflow*
+
+Counts the words and characters of a text and says whether it is long. Flow draws it as steps you can open, change and
+run.
+
+- Runs on: Default machine
+
+#### Count a text
+
+Counts the words and the characters of a text, white space left out, and says whether it has more than 100 words.
+
+- Effect: read
+- Takes: Text (text), the text to count
+- Returns: Word count (number), how many words
+- Returns: Character count (number), how many characters, white space left out
+- Returns: Long (yes/no), whether it has more than 100 words
+
+```ts
+const wordCount = text.split(/\s+/u).filter((word) => word.length > 0).length;
+const characterCount = Array.from(text.replace(/\s+/gu, "")).length;
+const long = wordCount > 100;
+if (long) {
+  log.info("The text is long");
+} else {
+  log.info("The text is short");
+}
+return { wordCount, characterCount, long };
 ```
