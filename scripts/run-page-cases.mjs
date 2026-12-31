@@ -7,8 +7,7 @@
 //   expect      what the function must return; throws: what it must throw
 //   expectCall  the first request the code made: { path, body } for a post, { path, query } for a get
 // A case { source, items, arrives? } is not run here: it is what a source's service answers in the page's demo.
-// good(message) and bad(message), Glixo's answers of a health check, are stood in as { good, message }.
-// good(message) and bad(message), Glixo's answers of a health check, are stood in as { good, message }.
+// good(message) and bad(message), Glixo's answers of a health check, are stood in as { ok, message }.
 // The code is the text of the page: the ts block under the function heading, run with its Takes lines as parameters.
 import { mkdtempSync, readFileSync, readdirSync, existsSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -47,7 +46,7 @@ export async function runCases(id) {
       if (!fn) throw new Error(`${id}: no function "${item.fn}"`);
       const file = join(scratch, `f${index}.ts`);
       const apis = page.apis.map((api) => `const ${api} = { get: async (p: string, q: any) => { mock.calls.push({ path: p, query: q }); return mock.${api}; }, post: async (p: string, b: any) => { mock.calls.push({ path: p, body: b }); return mock.${api}; } };`).join('\n');
-      writeFileSync(file, `export async function f({ ${fn.params.join(', ')} }: any, mock: any): Promise<any> {\n${apis}\nconst good = (message: string) => ({ good: true, message });\nconst bad = (message: string) => ({ good: false, message });\n${fn.body}\n}\n`);
+      writeFileSync(file, `export async function f({ ${fn.params.join(', ')} }: any, mock: any): Promise<any> {\n${apis}\nconst good = (message: string) => ({ ok: true, message });\nconst bad = (message: string) => ({ ok: false, message });\n${fn.body}\n}\n`);
       const { f } = await import(`${pathToFileURL(file).href}`);
       const mock = { ...(item.mock ?? {}), calls: [] };
       let got;
